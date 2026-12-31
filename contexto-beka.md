@@ -8,9 +8,13 @@
 ## ¿Qué es este proyecto?
 Sitio web oficial / concepto digital interactivo de **BÊKA Wellness Oasis** (`3ĒKA`), un club de entrenamiento, spa y bienestar **exclusivo para mujeres ("only for her")** ubicado en **Calle Manzana 7, Local 555 · El Viñedo, Valencia, Estado Carabobo, Venezuela**.
 
-La página está diseñada bajo una filosofía estricta de **cero saturación visual**:
-- **En la página principal:** Solo 4 pósters cinematográficos con fotografía a pantalla completa como fondo y texto mínimo dentro de cada imagen (igual que el Hero), seguidos del mapa oscuro georreferenciado de El Viñedo.
-- **Utilidades ocultas bajo demanda (iOS Bottom Sheet):** Los horarios semanales, la carta completa de tratamientos de cabina y las dudas/planes de primera visita permanecen ocultos a primera vista para no recargar el móvil, y se abren al instante en un panel deslizable con gesto táctil (`drag-to-dismiss`) desde la **isla flotante inferior en Liquid Glass** o desde el **menú superior**.
+La página está diseñada bajo una filosofía estricta de **ritmo editorial intercalado en exactamente 4 secciones** y cero saturación visual:
+- **Ritmo 1-2-3-4 (`Completa → Normal → Completa → Normal`):**
+  1. **Completa (Hero):** Imagen a pantalla completa (`100svh`) con texto y cápsulas adentro.
+  2. **Normal (Entrenamiento):** Texto limpio a la izquierda (*Hot Pilates* / *Power Bike*) + **imagen pequeña** enmarcada a la derecha.
+  3. **Completa (Cabinas & Spa):** Imagen a pantalla completa (`86svh`) con texto breve adentro.
+  4. **Normal (Matcha Bar & Tu Visita en Travertino):** **Imagen pequeña** a la izquierda + texto y datos prácticos (dirección, horario, `4.7` Google Maps) a la derecha.
+- **Utilidades ocultas bajo demanda (iOS Bottom Sheet):** Los horarios semanales, el menú completo de tratamientos de cabina, las dudas/planes de primera visita y el mapa interactivo de El Viñedo permanecen ocultos a primera vista, y se abren al instante en un panel deslizable desde la **isla flotante inferior en Liquid Glass** o desde el **menú superior**.
 
 - **Repositorio oficial en GitHub:** [https://github.com/Elliyax77/beka-wellness](https://github.com/Elliyax77/beka-wellness)
 - **Web en producción (Vercel):** [https://beka-wellness.vercel.app](https://beka-wellness.vercel.app)
@@ -62,21 +66,20 @@ beka-wellness/
 ---
 
 ## Secciones y Elementos de la Web
-### Flujo visual principal (ligero, 100% full-bleed)
-1. **Header Superior (`beka-header`) & Menú Móvil:** Wordmark `3ĒKA` centrado y disparadores directos que abren los paneles ocultos de *Horarios*, *Menú Spa* y *Primera Visita*.
-2. **Frame 1 — Hero (`#inicio`):** Imagen a pantalla completa (`100svh`), titular `APAGA / EL RUIDO. / VUELVE A TI.`, cápsula vinotinto **Reservar primera visita** con orbe circular y cápsula de cristal **Ver horarios**.
-3. **Frame 2 — Salas & Club (`#espacios`):** Imagen de fondo a pantalla completa con selector flotante en cristal (*Hot Pilates* · *Power Bike* · *Matcha & Club*), título y descripción breve dentro de la imagen.
-4. **Frame 3 — Spa & Cabinas (`#spa`):** Imagen de fondo a pantalla completa con texto breve adentro y botón para abrir la carta de tratamientos bajo demanda.
-5. **Frame 4 — La Casa en El Viñedo (`#casa`):** Fotografía real de BÊKA como fondo a pantalla completa con selector de vistas (*Sala Principal* · *Fachada* · *Comunidad*), sello `4.7 en Google Maps` y acceso a la guía de primera visita.
-6. **Frame 5 — Mapa Oscuro de El Viñedo (`#ubicacion`) & Footer (`beka-footer`).**
+### Las 4 secciones intercaladas (`Completa → Normal → Completa → Normal`)
+1. **Sección 1 — Completa (`#inicio` — Hero):** Imagen a pantalla completa (`100svh`), titular `APAGA / EL RUIDO. / VUELVE A TI.`, cápsula vinotinto **Reservar primera visita** con orbe circular y cápsula de cristal **Ver horarios**.
+2. **Sección 2 — Normal (`#entrenamiento` — Salas en Obsidiana):** Texto a la izquierda con selector limpio (*Hot Pilates* · *Power Bike*) + **imagen pequeña** (`max-width: 410px` en desktop / `230px` alto en móvil) a la derecha.
+3. **Sección 3 — Completa (`#spa` — Cabinas & Estética):** Imagen de fondo a pantalla completa (`86svh`) con texto breve adentro y botón para abrir la carta de tratamientos bajo demanda.
+4. **Sección 4 — Normal (`#club` — Matcha Bar & Visita en Travertino):** **Imagen pequeña** a la izquierda (`beka-matcha.webp`) + texto a la derecha con dirección en Calle Manzana 7, horario, sello `4.7 en Google Maps` y disparadores a *Planes* y *Mapa*.
+5. **Footer Arquitectónico (`beka-footer`).**
 
 ### Utilidades ocultas bajo demanda
-7. **Isla Flotante Inferior en Liquid Glass (`beka-glass-island`):** Siempre accesible en la parte inferior con cristal translúcido real (*Horarios* · *Spa* · *Planes* · *Mapa* · **Reservar ↗**).
-8. **Bottom Sheet Deslizable (`beka-sheet`):** Panel táctil con pestañas internas intercambiables (*Horarios*, *Spa & Cabina*, *Primera Visita*) que se puede cerrar deslizando hacia abajo con el dedo, tocando fuera o con `Escape`.
+6. **Isla Flotante Inferior en Liquid Glass (`beka-glass-island`):** Siempre accesible en la parte inferior con cristal translúcido real (*Horarios* · *Spa* · *Planes* · *Mapa* · **Reservar ↗**).
+7. **Bottom Sheet Deslizable (`beka-sheet`):** Panel táctil con 4 pestañas internas intercambiables (*Horarios*, *Spa*, *Planes*, *Mapa* con `ValenciaMap inSheet`) que se puede cerrar deslizando hacia abajo con el dedo, tocando fuera o con `Escape`.
 
 ---
 
 ## Reglas de diseño y funcionamiento a respetar
-- **Prohibido saturar el scroll principal con tablas o textos largos:** Nunca volcar tablas de horarios, listas largas de tratamientos ni acordeones abiertos en la página principal; toda utilidad densa vive dentro del Bottom Sheet bajo demanda.
-- **Imágenes siempre como fondo inmersivo (estilo Hero):** Evitar diseños divididos de "imagen a un lado y bloque de texto al otro"; mantener las fotografías a sangre completa con el texto integrado adentro sobre velo oscuro.
+- **Respetar estrictamente el ritmo de 4 secciones intercaladas:** 2 de imagen completa (Secciones 1 y 3) y 2 normales con texto al lado e imagen pequeña (Secciones 2 y 4). No volver a agregar la sección descartada de *"Nuestra casa en El Viñedo"*.
+- **Prohibido saturar el scroll principal con tablas o textos largos:** Toda utilidad densa (horarios, carta de spa, FAQs y mapa) vive oculta dentro del Bottom Sheet bajo demanda.
 - **Cero recortes laterales y controles táctiles limpios:** Mantener `overflow-x: clip`, grillas con `minmax(0, 1fr)` y cero emojis o iconos cliché de IA (`Sparkles`).

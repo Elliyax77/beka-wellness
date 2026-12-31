@@ -17,6 +17,7 @@ import {
   Minus,
   Clock,
   Calendar,
+  MapPin,
   Star,
 } from 'lucide-react';
 import BekaWordmark from './components/BekaWordmark';
@@ -30,20 +31,21 @@ import {
   FIRST_VISIT_FAQS,
   SCHEDULE_DAYS,
   SCHEDULE,
-  HOUSE_GALLERY,
   getTodayScheduleDay,
   waBookingUrl,
   waFirstVisitPlansUrl,
 } from './data/bekaData';
 import './App.css';
 
-const MOVEMENT_FRAMES = EXPERIENCES.filter((e) => e.id !== 'calm');
+const STUDIO_DISCIPLINES = EXPERIENCES.filter((e) => e.id === 'pilates' || e.id === 'bike');
 const CALM_FRAME = EXPERIENCES.find((e) => e.id === 'calm') || EXPERIENCES[3];
+const CLUB_FRAME = EXPERIENCES.find((e) => e.id === 'club') || EXPERIENCES[2];
 
 const SHEET_TABS = [
   { id: 'horarios', label: 'Horarios' },
-  { id: 'spa', label: 'Spa & Cabina' },
-  { id: 'planes', label: 'Primera Visita' },
+  { id: 'spa', label: 'Spa' },
+  { id: 'planes', label: 'Planes' },
+  { id: 'mapa', label: 'Mapa' },
 ];
 
 export default function App() {
@@ -53,11 +55,10 @@ export default function App() {
   const [navSolid, setNavSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Full-bleed background switchers (1 image at a time per chapter, zero clutter)
-  const [activeMoveId, setActiveMoveId] = useState(MOVEMENT_FRAMES[0].id);
-  const [activeHouseId, setActiveHouseId] = useState(HOUSE_GALLERY[0].id);
+  // Small compact image switcher in Section 2 (Normal 1: Text + Small Image)
+  const [activeStudioId, setActiveStudioId] = useState(STUDIO_DISCIPLINES[0].id);
 
-  // On-demand Utility Sheet ('horarios' | 'spa' | 'planes' | null)
+  // Hidden On-Demand Sheet ('horarios' | 'spa' | 'planes' | 'mapa' | null)
   const [activeSheet, setActiveSheet] = useState(null);
   const [activeDay, setActiveDay] = useState(todayDay);
   const [ritualFilter, setRitualFilter] = useState('all');
@@ -77,15 +78,13 @@ export default function App() {
     shouldReduceMotion ? ['0%', '0%'] : ['0%', '10%']
   );
 
-  // Preload full-bleed background images during idle time so switching frames is instant
+  // Preload the second discipline photo during idle time so switching is instant
   useEffect(() => {
     const preload = () => {
-      [...MOVEMENT_FRAMES.map((m) => m.image), CALM_FRAME.image, ...HOUSE_GALLERY.map((h) => h.src)].forEach(
-        (src) => {
-          const img = new Image();
-          img.src = src;
-        }
-      );
+      STUDIO_DISCIPLINES.forEach((d) => {
+        const img = new Image();
+        img.src = d.image;
+      });
     };
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(preload);
@@ -137,8 +136,8 @@ export default function App() {
     }
   };
 
-  const activeMove = MOVEMENT_FRAMES.find((m) => m.id === activeMoveId) || MOVEMENT_FRAMES[0];
-  const activeHouse = HOUSE_GALLERY.find((h) => h.id === activeHouseId) || HOUSE_GALLERY[0];
+  const activeStudio =
+    STUDIO_DISCIPLINES.find((d) => d.id === activeStudioId) || STUDIO_DISCIPLINES[0];
 
   const filteredRituals = useMemo(() => {
     if (ritualFilter === 'all') return SPA_RITUALS;
@@ -147,20 +146,14 @@ export default function App() {
 
   const dayClasses = SCHEDULE[activeDay] || [];
 
-  const houseTabs = [
-    { id: 'interior', label: 'Sala Principal' },
-    { id: 'facade', label: 'Fachada' },
-    { id: 'community', label: 'Comunidad' },
-  ];
-
   return (
     <div className="beka-page">
       {/* Minimal Cinematic Top Bar */}
       <header className={`beka-header ${navSolid || menuOpen ? 'is-solid' : ''}`}>
         <div className="wrap beka-header-inner">
-          <nav className="beka-nav-side" aria-label="Espacios y utilidades">
-            <a href="#espacios" className="beka-nav-item">
-              Espacios
+          <nav className="beka-nav-side" aria-label="Secciones y paneles">
+            <a href="#entrenamiento" className="beka-nav-item">
+              Clases
             </a>
             <button
               type="button"
@@ -185,7 +178,7 @@ export default function App() {
             <BekaWordmark />
           </a>
 
-          <nav className="beka-nav-side is-right" aria-label="Horarios y primera visita">
+          <nav className="beka-nav-side is-right" aria-label="Horarios, planes y ubicación">
             <button
               type="button"
               className="beka-nav-item"
@@ -235,14 +228,15 @@ export default function App() {
                   <span>Primera Visita, Planes & Dudas</span>
                   <ArrowUpRight size={16} />
                 </button>
-                <a href="#espacios" onClick={() => setMenuOpen(false)}>
-                  <span>Clases & Club</span>
+                <button type="button" onClick={() => openUtility('mapa')}>
+                  <span>Ubicación · El Viñedo</span>
+                  <MapPin size={16} />
+                </button>
+                <a href="#entrenamiento" onClick={() => setMenuOpen(false)}>
+                  <span>Salas de Entrenamiento</span>
                 </a>
-                <a href="#casa" onClick={() => setMenuOpen(false)}>
-                  <span>La Casa en El Viñedo</span>
-                </a>
-                <a href="#ubicacion" onClick={() => setMenuOpen(false)}>
-                  <span>Mapa & Ubicación</span>
+                <a href="#club" onClick={() => setMenuOpen(false)}>
+                  <span>Matcha Bar & Club</span>
                 </a>
 
                 <a
@@ -262,7 +256,9 @@ export default function App() {
       </header>
 
       <main>
-        {/* FRAME 1: HERO (Preserved & loved by user) */}
+        {/* ====================================================================
+            SECCIÓN 1 — COMPLETA (IMAGEN A PANTALLA COMPLETA): HERO
+            ==================================================================== */}
         <section id="inicio" ref={heroRef} className="beka-hero">
           <div className="beka-hero-stage">
             <motion.img
@@ -332,98 +328,113 @@ export default function App() {
           </div>
         </section>
 
-        {/* FRAME 2: FULL-BLEED MOVEMENT & SOCIAL CLUB STAGE (Image as background + minimal copy inside) */}
-        <section id="espacios" className="beka-billboard">
-          <AnimatePresence mode="popLayout">
-            <motion.img
-              key={activeMove.id}
-              src={activeMove.image}
-              alt={activeMove.title}
-              className="beka-billboard-bg"
-              style={{ objectPosition: activeMove.objectPosition }}
-              decoding="async"
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 1.03, filter: 'blur(5px)' }
-              }
-              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.99, filter: 'blur(3px)' }
-              }
-              transition={{ duration: 0.36, ease: [0.23, 1, 0.32, 1] }}
-            />
-          </AnimatePresence>
+        {/* ====================================================================
+            SECCIÓN 2 — NORMAL (TEXTO AL LADO + IMAGEN PEQUEÑA): ENTRENAMIENTO
+            ==================================================================== */}
+        <section id="entrenamiento" className="beka-editorial-sec is-dark">
+          <div className="wrap beka-editorial-grid">
+            <div className="beka-editorial-copy">
+              <h2 className="beka-editorial-title">
+                Salas pensadas para entrenar fuerte y salir con la mente ligera.
+              </h2>
+              <p className="beka-editorial-lead">
+                Grupos reducidos solo para mujeres en El Viñedo, con atención cercana de nuestras
+                coaches en cada sesión.
+              </p>
 
-          <div className="beka-billboard-veil" aria-hidden="true" />
-
-          <div className="wrap beka-billboard-inner">
-            <div className="beka-billboard-top">
-              <div className="beka-glass-switcher" role="tablist" aria-label="Elegir sala">
-                {MOVEMENT_FRAMES.map((frame) => {
-                  const isActive = frame.id === activeMove.id;
+              <div className="beka-inline-tabs" role="tablist" aria-label="Elegir disciplina">
+                {STUDIO_DISCIPLINES.map((disc) => {
+                  const isActive = disc.id === activeStudio.id;
                   return (
                     <button
-                      key={frame.id}
+                      key={disc.id}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      className={`beka-switch-pill ${isActive ? 'is-active' : ''}`}
-                      onClick={() => setActiveMoveId(frame.id)}
+                      className={`beka-inline-tab ${isActive ? 'is-active' : ''}`}
+                      onClick={() => setActiveStudioId(disc.id)}
                     >
-                      {frame.shortLabel}
+                      {disc.shortLabel}
                     </button>
                   );
                 })}
               </div>
-            </div>
 
-            <div className="beka-billboard-body">
               <AnimatePresence mode="popLayout">
                 <motion.div
-                  key={activeMove.id}
-                  className="beka-billboard-copy"
+                  key={activeStudio.id}
+                  className="beka-discipline-detail"
                   initial={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(10px)' }
+                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(6px)' }
                   }
                   animate={{ opacity: 1, transform: 'translateY(0px)' }}
                   exit={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-6px)' }
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, transform: 'translateY(-4px)' }
                   }
-                  transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+                  transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                 >
-                  <h2 className="beka-billboard-title">{activeMove.title}</h2>
-                  <p className="beka-billboard-desc">{activeMove.desc}</p>
-
-                  <div className="beka-billboard-actions">
-                    <a
-                      href={waBookingUrl(activeMove.title)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="beka-pill-wine"
-                    >
-                      <span>{activeMove.ctaLabel}</span>
-                      <ArrowUpRight size={15} />
-                    </a>
-
-                    <button
-                      type="button"
-                      className="beka-pill-glass"
-                      onClick={() => openUtility('horarios')}
-                    >
-                      <span>Horarios de hoy ({todayDay})</span>
-                    </button>
-                  </div>
+                  <p className="beka-discipline-text">{activeStudio.desc}</p>
+                  <span className="beka-discipline-note tabular">{activeStudio.practicalNote}</span>
                 </motion.div>
               </AnimatePresence>
+
+              <div className="beka-editorial-actions">
+                <button
+                  type="button"
+                  className="beka-pill-wine"
+                  onClick={() => openUtility('horarios')}
+                >
+                  <span>Ver horarios ({todayDay})</span>
+                </button>
+
+                <a
+                  href={waBookingUrl(activeStudio.title)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="beka-pill-outline-dark"
+                >
+                  <span>{activeStudio.ctaLabel}</span>
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+            </div>
+
+            <div className="beka-small-media-col">
+              <div className="beka-small-frame">
+                <AnimatePresence mode="popLayout">
+                  <motion.img
+                    key={activeStudio.id}
+                    src={activeStudio.image}
+                    alt={activeStudio.title}
+                    style={{ objectPosition: activeStudio.objectPosition }}
+                    loading="lazy"
+                    decoding="async"
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 1.03, filter: 'blur(4px)' }
+                    }
+                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.98, filter: 'blur(3px)' }
+                    }
+                    transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                  />
+                </AnimatePresence>
+                <span className="beka-small-badge tabular">{activeStudio.atmosphere}</span>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* FRAME 3: FULL-BLEED SPA & CABINAS STAGE (Treatments menu tucked cleanly into sheet) */}
-        <section id="spa" className="beka-billboard is-calm">
+        {/* ====================================================================
+            SECCIÓN 3 — COMPLETA (IMAGEN A PANTALLA COMPLETA): CABINAS & SPA
+            ==================================================================== */}
+        <section id="spa" className="beka-billboard">
           <img
             src={CALM_FRAME.image}
             alt={CALM_FRAME.title}
@@ -432,15 +443,15 @@ export default function App() {
             loading="lazy"
             decoding="async"
           />
-          <div className="beka-billboard-veil is-deep" aria-hidden="true" />
+          <div className="beka-billboard-veil" aria-hidden="true" />
 
-          <div className="wrap beka-billboard-inner is-bottom">
+          <div className="wrap beka-billboard-inner">
             <div className="beka-billboard-body">
               <div className="beka-billboard-copy">
                 <h2 className="beka-billboard-title">Cabinas privadas y aparatología estética.</h2>
                 <p className="beka-billboard-desc">
-                  Masajes descontracturantes, drenaje linfático manual y moldeado corporal — con o
-                  sin membresía de clases.
+                  Masajes descontracturantes, drenaje linfático manual y moldeado corporal — puedes
+                  agendar sesiones sueltas con o sin membresía de clases.
                 </p>
 
                 <div className="beka-billboard-actions">
@@ -467,93 +478,77 @@ export default function App() {
           </div>
         </section>
 
-        {/* FRAME 4: FULL-BLEED REAL VALENCIA HOUSE STAGE (1 background frame + 4.7 badge + First Visit trigger) */}
-        <section id="casa" className="beka-billboard">
-          <AnimatePresence mode="popLayout">
-            <motion.img
-              key={activeHouse.id}
-              src={activeHouse.src}
-              alt={activeHouse.alt}
-              className="beka-billboard-bg"
-              style={{
-                objectPosition: activeHouse.aspect === 'portrait' ? 'center 24%' : 'center center',
-              }}
-              loading="lazy"
-              decoding="async"
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 1.03, filter: 'blur(5px)' }
-              }
-              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.99, filter: 'blur(3px)' }
-              }
-              transition={{ duration: 0.36, ease: [0.23, 1, 0.32, 1] }}
-            />
-          </AnimatePresence>
-
-          <div className="beka-billboard-veil is-deep" aria-hidden="true" />
-
-          <div className="wrap beka-billboard-inner">
-            <div className="beka-billboard-top">
-              <div className="beka-glass-switcher" role="tablist" aria-label="Vistas de la casa">
-                {houseTabs.map((tab) => {
-                  const isActive = tab.id === activeHouse.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`beka-switch-pill ${isActive ? 'is-active' : ''}`}
-                      onClick={() => setActiveHouseId(tab.id)}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+        {/* ====================================================================
+            SECCIÓN 4 — NORMAL (IMAGEN PEQUEÑA + TEXTO AL LADO): MATCHA & VISITA
+            ==================================================================== */}
+        <section id="club" className="beka-editorial-sec is-travertine">
+          <div className="wrap beka-editorial-grid is-reversed">
+            <div className="beka-small-media-col is-left">
+              <div className="beka-small-frame is-light">
+                <img
+                  src={CLUB_FRAME.image}
+                  alt={CLUB_FRAME.title}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
 
-            <div className="beka-billboard-body">
-              <div className="beka-billboard-copy">
-                <h2 className="beka-billboard-title">Nuestra casa en El Viñedo.</h2>
-                <p className="beka-billboard-desc">
-                  Calle Manzana 7 · Más de 12.000 mujeres, estacionamiento frente a la puerta,
-                  boutique y acceso exclusivo para chicas.
-                </p>
+            <div className="beka-editorial-copy">
+              <h2 className="beka-editorial-title">
+                Quédate sin prisa en la barra de Matcha.
+              </h2>
+              <p className="beka-editorial-lead">
+                Después de entrenar te espera nuestra barra de matcha ceremonial, café de
+                especialidad y batidos proteicos, junto a la boutique deportiva y skincare coreano
+                en El Viñedo.
+              </p>
 
-                <div className="beka-billboard-actions">
-                  <button
-                    type="button"
-                    className="beka-pill-wine"
-                    onClick={() => openUtility('planes')}
-                  >
-                    <span>Tu primera visita & planes</span>
-                    <ArrowUpRight size={15} />
-                  </button>
-
+              <div className="beka-visit-facts tabular">
+                <div className="beka-fact-line">
+                  <strong>Dirección</strong>
+                  <span>Calle Manzana 7, El Viñedo · Con estacionamiento</span>
+                </div>
+                <div className="beka-fact-line">
+                  <strong>Horario</strong>
+                  <span>{BRAND.hoursSummary}</span>
+                </div>
+                <div className="beka-fact-line">
+                  <strong>Reseñas</strong>
                   <a
                     href={BRAND.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="beka-pill-glass tabular"
-                    aria-label={`Calificación ${BRAND.rating} en Google Maps`}
+                    className="beka-fact-rating"
                   >
-                    <Star size={14} fill="currentColor" strokeWidth={1.5} />
-                    <span>{BRAND.rating} en Google Maps</span>
+                    <Star size={13} fill="currentColor" strokeWidth={1.5} />
+                    <span>{BRAND.rating} en Google Maps · Ver opiniones</span>
+                    <ArrowUpRight size={13} />
                   </a>
                 </div>
+              </div>
+
+              <div className="beka-editorial-actions">
+                <button
+                  type="button"
+                  className="beka-pill-wine"
+                  onClick={() => openUtility('planes')}
+                >
+                  <span>Primera visita & planes</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="beka-pill-outline-light"
+                  onClick={() => openUtility('mapa')}
+                >
+                  <MapPin size={15} />
+                  <span>Ver mapa de El Viñedo</span>
+                </button>
               </div>
             </div>
           </div>
         </section>
-
-        {/* FRAME 5: GEOREFERENCED DARK VALENCIA MAP */}
-        <ValenciaMap />
       </main>
 
       {/* Minimal Architectural Closing Footer */}
@@ -600,9 +595,7 @@ export default function App() {
           <button
             type="button"
             className={`beka-island-link ${activeSheet === 'horarios' ? 'is-current' : ''}`}
-            onClick={() =>
-              setActiveSheet((curr) => (curr === 'horarios' ? null : 'horarios'))
-            }
+            onClick={() => setActiveSheet((curr) => (curr === 'horarios' ? null : 'horarios'))}
           >
             Horarios
           </button>
@@ -623,9 +616,13 @@ export default function App() {
             Planes
           </button>
 
-          <a href="#ubicacion" className="beka-island-link">
+          <button
+            type="button"
+            className={`beka-island-link ${activeSheet === 'mapa' ? 'is-current' : ''}`}
+            onClick={() => setActiveSheet((curr) => (curr === 'mapa' ? null : 'mapa'))}
+          >
             Mapa
-          </a>
+          </button>
 
           <a
             href={waFirstVisitPlansUrl()}
@@ -639,7 +636,7 @@ export default function App() {
         </nav>
       </aside>
 
-      {/* ON-DEMAND SWIPEABLE LIQUID GLASS BOTTOM SHEET (Horarios | Spa | Primera Visita) */}
+      {/* ON-DEMAND SWIPEABLE LIQUID GLASS BOTTOM SHEET (Horarios | Spa | Planes | Mapa) */}
       <AnimatePresence>
         {activeSheet && (
           <div className="beka-sheet-root" role="dialog" aria-modal="true">
@@ -876,6 +873,30 @@ export default function App() {
                         className="beka-pill-wine is-full"
                       >
                         <span>Consultar precios y planes por WhatsApp</span>
+                        <ArrowUpRight size={15} />
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 4: MAPA INTERACTIVO DE EL VIÑEDO */}
+                {activeSheet === 'mapa' && (
+                  <div className="beka-sheet-pane">
+                    <div className="beka-pane-intro">
+                      <h3>Ubicación en El Viñedo</h3>
+                      <p>{BRAND.location} · Con puesto de estacionamiento frente a la casa.</p>
+                    </div>
+
+                    <ValenciaMap inSheet />
+
+                    <div className="beka-sheet-cta-box">
+                      <a
+                        href={BRAND.mapsUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="beka-pill-wine is-full"
+                      >
+                        <span>Abrir ruta en Google Maps</span>
                         <ArrowUpRight size={15} />
                       </a>
                     </div>

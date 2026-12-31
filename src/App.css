@@ -1,6 +1,7 @@
 /* ==========================================================================
    BÊKA — WELLNESS OASIS
-   Full-Bleed Visual Cinema + Liquid Glass Island & Hidden On-Demand Sheets
+   4-Section Alternating Rhythm: Completa (Hero) → Normal → Completa (Spa) → Normal
+   + Translucent Liquid Glass Island & Hidden Swipeable Utility Sheet
    ========================================================================== */
 
 .beka-page,
@@ -198,7 +199,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   FRAME 1: FULL-SCREEN CINEMATIC HERO (PRESERVED)
+   SECCIÓN 1 — COMPLETA: FULL-SCREEN CINEMATIC HERO
    ========================================================================== */
 
 .beka-hero {
@@ -377,23 +378,263 @@ section[id] {
 }
 
 /* ==========================================================================
-   FRAMES 2, 3 & 4: FULL-BLEED BACKGROUND STAGES (HERO-STYLE POSTERS)
+   SECCIONES 2 Y 4 — NORMALES: TEXTO AL LADO + IMAGEN PEQUEÑA EDITORIAL
+   ========================================================================== */
+
+.beka-editorial-sec {
+  padding: 72px 0;
+}
+
+@media (min-width: 900px) {
+  .beka-editorial-sec {
+    padding: 112px 0;
+  }
+}
+
+.beka-editorial-sec.is-dark {
+  background: var(--bg-obsidian);
+  color: var(--text-silk);
+  border-top: 1px solid var(--line-dark);
+}
+
+.beka-editorial-sec.is-travertine {
+  background: var(--bg-travertine);
+  color: var(--text-dark);
+}
+
+.beka-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .beka-editorial-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 68px;
+  }
+  .beka-editorial-grid.is-reversed {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+/* On mobile, always lead cleanly with text and keep the small photo tucked neatly below */
+@media (max-width: 899px) {
+  .beka-editorial-grid.is-reversed .beka-small-media-col {
+    order: 2;
+  }
+  .beka-editorial-grid.is-reversed .beka-editorial-copy {
+    order: 1;
+  }
+}
+
+.beka-editorial-copy,
+.beka-small-media-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.beka-editorial-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.48rem, 4.4vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.beka-editorial-lead {
+  margin-top: 14px;
+  font-size: 0.98rem;
+  line-height: 1.58;
+  max-width: 54ch;
+}
+
+.is-dark .beka-editorial-lead {
+  color: var(--text-warm-muted);
+}
+
+.is-travertine .beka-editorial-lead {
+  color: var(--text-dark-muted);
+}
+
+/* Clean 2-pill discipline switcher inside Section 2 */
+.beka-inline-tabs {
+  margin-top: 24px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.beka-inline-tab {
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark-strong);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-warm-muted);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.beka-inline-tab:active {
+  transform: scale(0.96);
+}
+
+.beka-inline-tab.is-active {
+  background: var(--bg-wine);
+  border-color: var(--text-rose-tint);
+  color: var(--text-silk);
+}
+
+.beka-discipline-detail {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 54ch;
+}
+
+.beka-discipline-text {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(244, 237, 228, 0.9);
+}
+
+.beka-discipline-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-rose-tint);
+}
+
+/* Compact Facts Hairline Table inside Section 4 (Travertine) */
+.beka-visit-facts {
+  margin-top: 22px;
+  border-top: 1px solid var(--line-light);
+}
+
+.beka-fact-line {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.88rem;
+}
+
+@media (min-width: 560px) {
+  .beka-fact-line {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
+.beka-fact-line strong {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.beka-fact-line span {
+  color: var(--text-dark-muted);
+}
+
+.beka-fact-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--bg-wine);
+}
+
+.beka-fact-rating span {
+  color: var(--bg-wine);
+}
+
+.beka-editorial-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Deliberately Small, Proportioned Editorial Photograph */
+.beka-small-media-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.beka-small-media-col.is-left {
+  justify-content: flex-start;
+}
+
+.beka-small-frame {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 230px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-espresso);
+  border: 1px solid rgba(244, 237, 228, 0.14);
+}
+
+.beka-small-frame.is-light {
+  border-color: rgba(25, 18, 19, 0.12);
+}
+
+@media (min-width: 900px) {
+  .beka-small-frame {
+    height: 360px;
+    max-width: 410px;
+  }
+}
+
+.beka-small-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beka-small-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(17, 11, 12, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-rose-tint);
+}
+
+/* ==========================================================================
+   SECCIÓN 3 — COMPLETA: FULL-BLEED SPA & CABINAS STAGE
    ========================================================================== */
 
 .beka-billboard {
   position: relative;
-  min-height: 88svh;
-  max-height: 980px;
+  min-height: 86svh;
+  max-height: 960px;
   display: flex;
   overflow: hidden;
   background: var(--bg-obsidian);
   border-top: 1px solid rgba(244, 237, 228, 0.1);
-}
-
-@media (min-width: 900px) {
-  .beka-billboard {
-    min-height: 90svh;
-  }
 }
 
 .beka-billboard-bg {
@@ -407,25 +648,13 @@ section[id] {
 .beka-billboard-veil {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(17, 11, 12, 0.44) 0%,
-      rgba(17, 11, 12, 0.08) 38%,
-      rgba(17, 11, 12, 0.84) 76%,
-      rgba(17, 11, 12, 0.96) 100%
-    );
-}
-
-.beka-billboard-veil.is-deep {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(17, 11, 12, 0.34) 0%,
-      rgba(17, 11, 12, 0.12) 34%,
-      rgba(17, 11, 12, 0.86) 74%,
-      rgba(17, 11, 12, 0.97) 100%
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(17, 11, 12, 0.28) 0%,
+    rgba(17, 11, 12, 0.12) 38%,
+    rgba(17, 11, 12, 0.84) 76%,
+    rgba(17, 11, 12, 0.96) 100%
+  );
 }
 
 .beka-billboard-inner {
@@ -434,70 +663,13 @@ section[id] {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: 32px;
-  padding-bottom: 92px;
-}
-
-.beka-billboard-inner.is-bottom {
   justify-content: flex-end;
-}
-
-@media (min-width: 900px) {
-  .beka-billboard-inner {
-    padding-top: 48px;
-    padding-bottom: 88px;
-  }
-}
-
-/* Liquid Glass Pill Switcher floating inside the top of the full-bleed photo */
-.beka-billboard-top {
-  display: flex;
-  align-items: center;
-}
-
-.beka-glass-switcher {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgba(20, 12, 14, 0.42);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 248, 242, 0.2),
-    inset 0 1px 1px rgba(255, 252, 248, 0.32),
-    0 10px 26px rgba(0, 0, 0, 0.28);
-}
-
-.beka-switch-pill {
-  min-height: 36px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: rgba(255, 248, 242, 0.8);
-  transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    transform 140ms var(--ease-out);
-}
-
-.beka-switch-pill:active {
-  transform: scale(0.96);
-}
-
-.beka-switch-pill.is-active {
-  background: rgba(255, 248, 240, 0.2);
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  padding-top: 48px;
+  padding-bottom: 84px;
 }
 
 .beka-billboard-body {
-  max-width: 680px;
+  max-width: 660px;
 }
 
 .beka-billboard-copy {
@@ -508,7 +680,7 @@ section[id] {
 
 .beka-billboard-title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 5.4vw, 3.1rem);
+  font-size: clamp(1.6rem, 5.2vw, 3rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.028em;
@@ -517,8 +689,8 @@ section[id] {
 }
 
 .beka-billboard-desc {
-  font-size: clamp(0.94rem, 2.4vw, 1.08rem);
-  line-height: 1.5;
+  font-size: clamp(0.94rem, 2.4vw, 1.06rem);
+  line-height: 1.52;
   color: rgba(244, 237, 228, 0.86);
   max-width: 52ch;
 }
@@ -531,21 +703,22 @@ section[id] {
   gap: 10px;
 }
 
+/* Shared Action Pills */
 .beka-pill-wine {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 46px;
+  min-height: 44px;
   padding: 11px 22px;
   border-radius: 999px;
   background: linear-gradient(135deg, #7f1826 0%, #59101a 100%);
   color: var(--text-silk);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 700;
   box-shadow:
     inset 0 1px 0 rgba(255, 245, 238, 0.32),
-    0 10px 26px rgba(0, 0, 0, 0.36);
+    0 10px 24px rgba(0, 0, 0, 0.24);
   transition: transform 140ms var(--ease-out), filter 180ms ease;
 }
 
@@ -568,7 +741,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 46px;
+  min-height: 44px;
   padding: 11px 20px;
   border-radius: 999px;
   background: rgba(244, 237, 228, 0.12);
@@ -586,80 +759,81 @@ section[id] {
 
 .beka-pill-glass:active {
   transform: scale(0.97);
-  background: rgba(244, 237, 228, 0.2);
+}
+
+.beka-pill-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark-strong);
+  color: var(--text-silk);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 180ms ease, transform 140ms var(--ease-out);
+}
+
+.beka-pill-outline-dark:active {
+  transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .beka-pill-glass:hover {
-    background: rgba(244, 237, 228, 0.18);
+  .beka-pill-outline-dark:hover {
+    border-color: var(--text-rose-tint);
+  }
+}
+
+.beka-pill-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-light-strong);
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 180ms ease, transform 140ms var(--ease-out);
+}
+
+.beka-pill-outline-light:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beka-pill-outline-light:hover {
+    border-color: var(--bg-wine);
+    color: var(--bg-wine);
   }
 }
 
 /* ==========================================================================
-   FRAME 5: CUSTOM DARK VALENCIA MAP (LA VIÑA · EL VIÑEDO)
+   MAP CANVAS (USED INSIDE THE ON-DEMAND 'MAPA' SHEET TAB)
    ========================================================================== */
-
-.beka-map-sec {
-  padding: 64px 0 92px;
-  background: var(--bg-obsidian);
-  border-top: 1px solid var(--line-dark);
-}
-
-@media (min-width: 900px) {
-  .beka-map-sec {
-    padding: 84px 0 112px;
-  }
-}
-
-.beka-map-wrap {
-  position: relative;
-}
-
-.beka-map-city {
-  position: relative;
-  z-index: 4;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.9rem, 8.2vw, 4.65rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  color: var(--text-rose-tint);
-  margin-bottom: -0.22em;
-  pointer-events: none;
-}
 
 .beka-map-canvas {
   position: relative;
   display: block;
   width: 100%;
-  height: 360px;
+  height: 300px;
   border-radius: 16px;
   background: #231c1e;
   overflow: hidden;
-  border: 1px solid rgba(244, 237, 228, 0.12);
+  border: 1px solid rgba(244, 237, 228, 0.14);
 }
 
-@media (min-width: 900px) {
-  .beka-map-canvas {
-    width: 92%;
-    height: auto;
-    margin-left: auto;
-    aspect-ratio: 16 / 8.6;
-    max-height: 540px;
-  }
+.beka-map-canvas.is-sheet {
+  height: 290px;
 }
 
 .beka-map-svg {
   width: 100%;
   height: 100%;
-  transition: transform 700ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .beka-map-canvas:hover .beka-map-svg {
-    transform: scale(1.025);
-  }
 }
 
 .beka-map-label {
@@ -680,8 +854,8 @@ section[id] {
 
 .beka-pin-ring {
   position: relative;
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 1px solid rgba(223, 199, 176, 0.72);
   display: grid;
@@ -697,8 +871,8 @@ section[id] {
 }
 
 .beka-pin-core {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--bg-wine);
   box-shadow: 0 0 0 3px var(--text-rose-tint);
@@ -718,35 +892,23 @@ section[id] {
 .beka-map-card {
   position: absolute;
   z-index: 6;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  padding: 14px 16px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(24, 16, 18, 0.84);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  background: rgba(24, 16, 18, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 0 0 1px rgba(244, 237, 228, 0.22);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  transition: background-color 200ms ease;
-}
-
-@media (min-width: 640px) {
-  .beka-map-card {
-    left: auto;
-    right: 24px;
-    bottom: 24px;
-    width: max-content;
-    max-width: 340px;
-    padding: 16px 20px;
-  }
+  gap: 3px;
 }
 
 .beka-map-card-title {
   font-family: var(--font-display);
-  font-size: clamp(0.73rem, 2.2vw, 0.9rem);
+  font-size: 0.73rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--text-rose-tint);
@@ -756,17 +918,17 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-silk);
 }
 
 /* ==========================================================================
-   MINIMAL ARCHITECTURAL FOOTER (PADDED FOR FLOATING LIQUID GLASS ISLAND)
+   MINIMAL ARCHITECTURAL FOOTER
    ========================================================================== */
 
 .beka-footer {
-  padding: 60px 0 calc(104px + env(safe-area-inset-bottom, 0px));
+  padding: 56px 0 calc(104px + env(safe-area-inset-bottom, 0px));
   background: var(--bg-wine-deep);
   border-top: 1px solid var(--line-dark);
 }
@@ -776,7 +938,7 @@ section[id] {
   flex-direction: column;
   align-items: stretch;
   gap: 24px;
-  padding-bottom: 34px;
+  padding-bottom: 32px;
   border-bottom: 1px solid var(--line-dark);
 }
 
@@ -980,7 +1142,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   ON-DEMAND SWIPEABLE LIQUID GLASS SHEET (HORARIOS | SPA | PRIMERA VISITA)
+   ON-DEMAND SWIPEABLE LIQUID GLASS SHEET (HORARIOS | SPA | PLANES | MAPA)
    ========================================================================== */
 
 .beka-sheet-root {
@@ -1058,11 +1220,11 @@ section[id] {
 }
 
 .beka-sheet-tab {
-  min-height: 36px;
-  padding: 7px 13px;
+  min-height: 35px;
+  padding: 6px 12px;
   border-radius: 999px;
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-warm-muted);
@@ -1123,7 +1285,6 @@ section[id] {
   color: var(--text-warm-muted);
 }
 
-/* 6-Day Equal Grid inside Schedule Sheet */
 .beka-day-strip {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1296,7 +1457,6 @@ section[id] {
   font-weight: 600;
 }
 
-/* First Visit Accordion & Compact Voices inside Sheet */
 .beka-faq-list {
   border-top: 1px solid var(--line-dark);
 }
