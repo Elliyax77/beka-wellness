@@ -38,7 +38,6 @@ export default function App() {
   const shouldReduceMotion = useReducedMotion();
 
   const [navSolid, setNavSolid] = useState(false);
-  const [showFloatingBar, setShowFloatingBar] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [activeExpId, setActiveExpId] = useState(EXPERIENCES[0].id);
@@ -53,7 +52,6 @@ export default function App() {
   const [activeHouseSlide, setActiveHouseSlide] = useState(0);
 
   const heroRef = useRef(null);
-  const footerRef = useRef(null);
   const expRailRef = useRef(null);
   const houseRailRef = useRef(null);
 
@@ -83,20 +81,9 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Scroll tracking for top bar solidity and floating concierge bar visibility
+  // Scroll tracking for top bar solidity
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setNavSolid(y > 48);
-
-      const heroBottom = heroRef.current
-        ? heroRef.current.offsetTop + heroRef.current.offsetHeight - 120
-        : 540;
-      const footerRect = footerRef.current?.getBoundingClientRect();
-      const nearFooter = footerRect ? footerRect.top < window.innerHeight - 40 : false;
-
-      setShowFloatingBar(y > heroBottom && !nearFooter);
-    };
+    const onScroll = () => setNavSolid(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -124,7 +111,11 @@ export default function App() {
     };
   }, [lightboxIndex]);
 
-  const activeExp = EXPERIENCES.find((e) => e.id === activeExpId) || EXPERIENCES[0];
+  const activeExpIndex = Math.max(
+    0,
+    EXPERIENCES.findIndex((e) => e.id === activeExpId)
+  );
+  const activeExp = EXPERIENCES[activeExpIndex] || EXPERIENCES[0];
   const activeMood = MOOD_JOURNEYS.find((m) => m.id === activeMoodId) || MOOD_JOURNEYS[0];
 
   const filteredRituals = useMemo(() => {
@@ -163,7 +154,7 @@ export default function App() {
   const handleExpRailScroll = () => {
     const rail = expRailRef.current;
     if (!rail) return;
-    const center = rail.scrollLeft + rail.clientWidth * 0.45;
+    const center = rail.scrollLeft + rail.clientWidth * 0.5;
     let closestIdx = 0;
     let minDiff = Infinity;
     Array.from(rail.children).forEach((child, idx) => {
@@ -200,9 +191,9 @@ export default function App() {
   };
 
   return (
-    <div className="beka-page">
+    <div className={`beka-page ${visitItems.length > 0 ? 'has-visit-tray' : ''}`}>
       {/* Minimal Cinematic Top Bar */}
-      <header className={`beka-header ${navSolid ? 'is-solid' : ''}`}>
+      <header className={`beka-header ${navSolid || menuOpen ? 'is-solid' : ''}`}>
         <div className="wrap beka-header-inner">
           <nav className="beka-nav-side" aria-label="Secciones principales">
             <a href="#experiencias" className="beka-nav-item">
@@ -261,22 +252,33 @@ export default function App() {
                   Clases & Espacios
                 </a>
                 <a href="#pausa" onClick={() => setMenuOpen(false)}>
-                  Combinar visita
+                  Combinaciones recomendadas
                 </a>
                 <a href="#rituales" onClick={() => setMenuOpen(false)}>
                   Spa & Cabina
                 </a>
                 <a href="#horarios" onClick={() => setMenuOpen(false)}>
-                  Horarios
+                  Horarios ({todayDay})
                 </a>
                 <a href="#comunidad" onClick={() => setMenuOpen(false)}>
-                  La Casa
+                  La Casa en El Viñedo
                 </a>
                 <a href="#primera-visita" onClick={() => setMenuOpen(false)}>
                   Primera Visita & Planes
                 </a>
                 <a href="#ubicacion" onClick={() => setMenuOpen(false)}>
                   Ubicación
+                </a>
+
+                <a
+                  href={waFirstVisitPlansUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="beka-drawer-cta"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>Reservar por WhatsApp</span>
+                  <ArrowUpRight size={16} />
                 </a>
               </div>
             </motion.div>
@@ -337,7 +339,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* VIEWPORT 2: Grounded Club Overview + Single-CTA Interactive Stage */}
+        {/* VIEWPORT 2: Grounded Club Overview + Interactive Stage */}
         <section id="experiencias" className="beka-worlds-sec">
           <div className="wrap">
             <div className="beka-statement">
@@ -351,7 +353,7 @@ export default function App() {
               </p>
             </div>
 
-            {/* Mobile Synchronized Pill Strip + Horizontal Snap Filmstrip (1 clean CTA per card) */}
+            {/* Mobile 2x2 Selector Grid (Zero Cut-Offs!) + Snap Filmstrip + Pagination Dots */}
             <div className="beka-exp-mobile" aria-label="Explorar espacios BÊKA">
               <div className="beka-exp-pills" role="tablist" aria-label="Espacios BÊKA">
                 {EXPERIENCES.map((exp, idx) => {
@@ -406,12 +408,22 @@ export default function App() {
                             rel="noreferrer"
                             className="beka-plate-cta"
                           >
-                            {exp.ctaLabel} <ArrowUpRight size={15} />
+                            <span>{exp.ctaLabel}</span>
+                            <ArrowUpRight size={15} />
                           </a>
                         </div>
                       </div>
                     </div>
                   </article>
+                ))}
+              </div>
+
+              <div className="beka-rail-dots" aria-hidden="true">
+                {EXPERIENCES.map((exp, idx) => (
+                  <span
+                    key={exp.id}
+                    className={`beka-rail-dot ${idx === activeExpIndex ? 'is-active' : ''}`}
+                  />
                 ))}
               </div>
             </div>
@@ -479,7 +491,7 @@ export default function App() {
                         <p>{activeExp.desc}</p>
                       </div>
 
-                      <div className="beka-plate-foot">
+                      <div className="beka-plate-foot is-desktop">
                         <span className="beka-plate-note">{activeExp.practicalNote}</span>
                         <a
                           href={waBookingUrl(activeExp.title)}
@@ -487,7 +499,8 @@ export default function App() {
                           rel="noreferrer"
                           className="beka-plate-cta"
                         >
-                          {activeExp.ctaLabel} <ArrowUpRight size={15} />
+                          <span>{activeExp.ctaLabel}</span>
+                          <ArrowUpRight size={15} />
                         </a>
                       </div>
                     </div>
@@ -498,7 +511,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* INTERACTIVE COMBINATION CURATOR: Grounded Copy + Single Decisive CTA */}
+        {/* INTERACTIVE COMBINATION CURATOR: Balanced 2x2 Mobile Grid + Clear Single CTA */}
         <section id="pausa" className="beka-mood-sec">
           <div className="wrap beka-mood-inner">
             <div className="beka-mood-intro">
@@ -580,7 +593,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* VIEWPORT 3: Warm Travertine Sanctuary — Clean Primary Action + Quiet '+' Combinator */}
+        {/* VIEWPORT 3: Warm Travertine Sanctuary — Wrapped Filters & Spacious Labeled Rows */}
         <section id="rituales" className="beka-rituals-sec">
           <div className="wrap beka-rituals-grid">
             <div className="beka-rituals-visual">
@@ -634,20 +647,11 @@ export default function App() {
                       <div className="beka-row-controls">
                         <button
                           type="button"
-                          className={`beka-icon-combine is-light ${inVisit ? 'is-added' : ''}`}
+                          className={`beka-combine-btn is-light ${inVisit ? 'is-added' : ''}`}
                           onClick={() => toggleVisitItem(visitLabel)}
-                          title={
-                            inVisit
-                              ? 'Quitar de mi visita combinada'
-                              : 'Combinar con una clase u otro tratamiento'
-                          }
-                          aria-label={
-                            inVisit
-                              ? `Quitar ${visitLabel} de mi visita`
-                              : `Combinar ${visitLabel} en mi visita`
-                          }
                         >
-                          {inVisit ? <Check size={14} /> : <Plus size={15} />}
+                          {inVisit ? <Check size={14} /> : <Plus size={14} />}
+                          <span>{inVisit ? 'Combinado' : 'Combinar'}</span>
                         </button>
 
                         <a
@@ -656,7 +660,8 @@ export default function App() {
                           rel="noreferrer"
                           className="beka-ritual-book"
                         >
-                          Agendar <ArrowUpRight size={14} />
+                          <span>Agendar</span>
+                          <ArrowUpRight size={14} />
                         </a>
                       </div>
                     </div>
@@ -667,15 +672,15 @@ export default function App() {
           </div>
         </section>
 
-        {/* VIEWPORT 4: Day-Aware Class Schedule with Clear SimplyBook vs WhatsApp Guidance */}
+        {/* VIEWPORT 4: Day-Aware Class Schedule — 6-Day Fit Grid & Spacious Mobile Rows */}
         <section id="horarios" className="beka-schedule-sec">
           <div className="wrap">
             <div className="beka-schedule-head">
               <div>
                 <h2 className="beka-schedule-title">Horarios de clases</h2>
                 <p className="beka-schedule-sub">
-                  Lunes a sábado. Toca el botón <span className="beka-inline-plus">+</span> si
-                  quieres combinar una clase con una cita de cabina.
+                  Lunes a sábado. Reserva una clase suelta o usa <strong>Combinar</strong> para
+                  unirla con una cita de cabina.
                 </p>
               </div>
 
@@ -705,27 +710,25 @@ export default function App() {
                 const inVisit = visitItems.includes(slotLabel);
                 return (
                   <div key={`${activeDay}-${cls.time}-${cls.name}`} className="beka-sched-row">
-                    <span className="beka-sched-time tabular">{cls.time}</span>
-                    <strong className="beka-sched-name">{cls.name}</strong>
-                    <span className="beka-sched-room">{cls.room}</span>
+                    <div className="beka-sched-info">
+                      <div className="beka-sched-meta">
+                        <span className="beka-sched-time tabular">{cls.time}</span>
+                        <span className="beka-sched-sep" aria-hidden="true">
+                          ·
+                        </span>
+                        <span className="beka-sched-room">{cls.room}</span>
+                      </div>
+                      <strong className="beka-sched-name">{cls.name}</strong>
+                    </div>
 
                     <div className="beka-sched-ctas">
                       <button
                         type="button"
-                        className={`beka-icon-combine ${inVisit ? 'is-added' : ''}`}
+                        className={`beka-combine-btn ${inVisit ? 'is-added' : ''}`}
                         onClick={() => toggleVisitItem(slotLabel)}
-                        title={
-                          inVisit
-                            ? 'Quitar de mi visita combinada'
-                            : 'Combinar esta clase con cabina'
-                        }
-                        aria-label={
-                          inVisit
-                            ? `Quitar ${slotLabel} de mi visita`
-                            : `Combinar ${slotLabel} en mi visita`
-                        }
                       >
-                        {inVisit ? <Check size={14} /> : <Plus size={15} />}
+                        {inVisit ? <Check size={14} /> : <Plus size={14} />}
+                        <span>{inVisit ? 'Combinado' : 'Combinar'}</span>
                       </button>
 
                       <a
@@ -734,7 +737,8 @@ export default function App() {
                         rel="noreferrer"
                         className="beka-sched-book"
                       >
-                        Reservar <ArrowUpRight size={14} />
+                        <span>Reservar</span>
+                        <ArrowUpRight size={14} />
                       </a>
                     </div>
                   </div>
@@ -753,7 +757,8 @@ export default function App() {
                 rel="noreferrer"
                 className="beka-simplybook-link"
               >
-                Reservar online en SimplyBook <ArrowUpRight size={15} />
+                <span>Reservar online en SimplyBook</span>
+                <ArrowUpRight size={15} />
               </a>
             </div>
           </div>
@@ -763,7 +768,7 @@ export default function App() {
         <section id="comunidad" className="beka-house-sec">
           <div className="wrap">
             <div className="beka-house-head">
-              <div>
+              <div className="beka-house-head-copy">
                 <h2 className="beka-house-title">Conoce la casa en El Viñedo</h2>
                 <p className="beka-house-sub">
                   Más de 12.000 mujeres han pasado por nuestras salas en Valencia: acceso privado
@@ -902,7 +907,7 @@ export default function App() {
       </main>
 
       {/* Architectural Closing Footer */}
-      <footer ref={footerRef} className="beka-footer">
+      <footer className="beka-footer">
         <div className="wrap beka-footer-top">
           <BekaWordmark className="is-large" showSub />
 
@@ -915,9 +920,11 @@ export default function App() {
               rel="noreferrer"
               className="beka-footer-btn"
             >
-              {visitItems.length > 0
-                ? `Agendar mi visita (${visitItems.length})`
-                : 'Escribir por WhatsApp'}{' '}
+              <span>
+                {visitItems.length > 0
+                  ? `Agendar mi visita (${visitItems.length})`
+                  : 'Escribir por WhatsApp'}
+              </span>
               <ArrowUpRight size={15} />
             </a>
             <a
@@ -926,7 +933,8 @@ export default function App() {
               rel="noreferrer"
               className="beka-footer-ghost"
             >
-              <Instagram size={16} /> {BRAND.instagram}
+              <Instagram size={16} />
+              <span>{BRAND.instagram}</span>
             </a>
           </div>
         </div>
@@ -942,12 +950,12 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating Sanctuary Concierge Bar (Mobile-Safe + Micro-Pulse Custom Visit Tray) */}
+      {/* Floating Visit Tray: ONLY appears when user combines items (never blocks reading!) */}
       <AnimatePresence>
-        {(showFloatingBar || visitItems.length > 0) && (
+        {visitItems.length > 0 && (
           <motion.aside
-            className={`beka-concierge-bar ${visitItems.length > 0 ? 'has-visit' : ''}`}
-            aria-label="Acceso rápido de reserva"
+            className="beka-concierge-bar"
+            aria-label="Resumen de visita combinada"
             initial={
               shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(24px)' }
             }
@@ -957,66 +965,40 @@ export default function App() {
             }
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
           >
-            {visitItems.length > 0 ? (
-              <div className="beka-concierge-visit">
-                <div className="beka-concierge-summary">
-                  <motion.span
-                    key={visitPulse}
-                    className="beka-concierge-count tabular"
-                    initial={shouldReduceMotion ? false : { scale: 1.08 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                  >
-                    Visita combinada ({visitItems.length})
-                  </motion.span>
-                  <span className="beka-concierge-items">{visitItems.join(' + ')}</span>
-                </div>
-
-                <div className="beka-concierge-btns">
-                  <button
-                    type="button"
-                    className="beka-concierge-clear"
-                    onClick={() => setVisitItems([])}
-                    aria-label="Vaciar visita combinada"
-                  >
-                    <X size={15} />
-                  </button>
-                  <a
-                    href={waCustomVisitUrl(visitItems)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="beka-concierge-cta"
-                  >
-                    <span>Agendar</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                </div>
+            <div className="beka-concierge-visit">
+              <div className="beka-concierge-summary">
+                <motion.span
+                  key={visitPulse}
+                  className="beka-concierge-count tabular"
+                  initial={shouldReduceMotion ? false : { scale: 1.08 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                >
+                  Visita combinada ({visitItems.length})
+                </motion.span>
+                <span className="beka-concierge-items">{visitItems.join(' + ')}</span>
               </div>
-            ) : (
-              <div className="beka-concierge-quick">
-                <a href="#experiencias" className="beka-concierge-link">
-                  Clases
-                </a>
-                <a href="#rituales" className="beka-concierge-link">
-                  Spa
-                </a>
-                <a href="#horarios" className="beka-concierge-link">
-                  Hoy · {todayDay}
-                </a>
-                <a href="#primera-visita" className="beka-concierge-link">
-                  Planes
-                </a>
+
+              <div className="beka-concierge-btns">
+                <button
+                  type="button"
+                  className="beka-concierge-clear"
+                  onClick={() => setVisitItems([])}
+                  aria-label="Vaciar visita combinada"
+                >
+                  <X size={15} />
+                </button>
                 <a
-                  href={waFirstVisitPlansUrl()}
+                  href={waCustomVisitUrl(visitItems)}
                   target="_blank"
                   rel="noreferrer"
                   className="beka-concierge-cta"
                 >
-                  <span>Reservar</span>
+                  <span>Agendar</span>
                   <ArrowUpRight size={14} />
                 </a>
               </div>
-            )}
+            </div>
           </motion.aside>
         )}
       </AnimatePresence>

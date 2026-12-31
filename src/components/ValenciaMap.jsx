@@ -88,7 +88,7 @@ export default function ValenciaMap() {
             <rect width="1200" height="620" fill="url(#beka-map-vignette)" />
           </svg>
 
-          {/* Interactive BÊKA pin + architectural floating callout card */}
+          {/* Interactive BÊKA pin */}
           <div
             className="beka-map-anchor"
             style={{
@@ -100,13 +100,14 @@ export default function ValenciaMap() {
               <span className="beka-pin-pulse" />
               <span className="beka-pin-core" />
             </span>
+          </div>
 
-            <div className="beka-map-card">
-              <strong className="beka-map-card-title">BÊKA LA VIÑA · EL VIÑEDO</strong>
-              <span className="beka-map-card-link">
-                Cómo llegar <ArrowUpRight size={15} />
-              </span>
-            </div>
+          {/* Architectural floating callout card (docked safely inside canvas bounds on mobile) */}
+          <div className="beka-map-card">
+            <strong className="beka-map-card-title">BÊKA · CALLE MANZANA 7, EL VIÑEDO</strong>
+            <span className="beka-map-card-link">
+              Abrir en Google Maps <ArrowUpRight size={15} />
+            </span>
           </div>
         </a>
       </div>

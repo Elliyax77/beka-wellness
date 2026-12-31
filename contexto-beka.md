@@ -119,14 +119,15 @@ beka-wellness/
    - Columna derecha: franja con horarios reales de apertura (`Lun a Vie 7:00 AM – 7:30 PM | Sáb 8:30 AM – 1:00 PM`), acordeón hairline de logística real (clases sueltas/planes, medias antideslizantes, estacionamiento frente al local en Calle Manzana 7, SimplyBook vs. WhatsApp) y CTA único para consultar precios y planes.
 9. **Viewport 7 — Mapa Oscuro de Valencia (`#ubicacion` — `ValenciaMap.jsx`):**
    - Mapa vectorial oscuro georreferenciado del norte de Valencia con `EL VIÑEDO`, pin pulsante y enlace a Google Maps.
-10. **Barra Flotante de Concierge & Bandeja "Visita combinada" (`beka-concierge-bar`):**
-    - Aparece suavemente al pasar el Hero (y se oculta al llegar al Footer), respetando `env(safe-area-inset-bottom)`.
-    - Al tocar `+` en una clase o tratamiento, el contador **Visita combinada (N)** ejecuta un micro-pulso físico (`180ms`) y permite agendar todo junto por WhatsApp (`waCustomVisitUrl`).
+10. **Bandeja Flotante "Visita combinada" (`beka-concierge-bar`):**
+    - Para mantener la lectura en teléfonos completamente limpia y sin barras tapando el contenido, la bandeja inferior **solo aparece cuando la usuaria agrega al menos una clase o tratamiento** mediante el botón explícito `+ Combinar` (`visitItems.length > 0`), respetando `env(safe-area-inset-bottom)` y ejecutando un micro-pulso físico (`180ms`) al actualizar el contador.
 
 ---
 
 ## Reglas de diseño y funcionamiento a respetar
-- **Jerarquía de un solo CTA protagonista:** No poner dos botones de texto compitiendo a la par; usar una sola acción clara por bloque y reservar el icono circular `+` discreto únicamente para filas de Spa y Horarios.
+- **Cero recortes laterales en móvil (CSS Grid seguro):** Toda columna de CSS Grid debe usar `minmax(0, 1fr)` (nunca `1fr` crudo) y `min-width: 0` en sus hijos, con `overflow-x: clip` en `.beka-page`, `main` y `section` para que ningún carrusel ni fila desborde el ancho del iPhone.
+- **Controles autoexplicativos en táctil:** En móvil no existe tooltip de hover; usar botones etiquetados (`+ Combinar` / `✓ Combinado`), grillas que muestren todas las opciones sin píldoras cortadas (2x2 en espacios/objetivos, 6 columnas iguales `Lun–Sáb` en horario y `flex-wrap` en filtros de Spa).
+- **Jerarquía clara:** Evitar barras flotantes redundantes mientras no haya selección activa; usar una sola acción clara en tarjetas fotográficas y mantener el acceso rápido a WhatsApp dentro del menú móvil desplegable.
 - **Copy aterrizado, sin clichés ni emojis de IA:** Textos directos, útiles y creíbles; prohibido usar iconos cliché como `Sparkles` o emojis Unicode en la interfaz.
 - **Sin kickers ni etiquetas encima de títulos:** Prohibido colocar eyebrows/kickers sobre `h1`, `h2` o `h3`, ni numeración artificial `01/02/03`, ni tarjetas anidadas.
 - **Mobile-Native obligatorio:** Todo `:hover` va dentro de `@media (hover: hover) and (pointer: fine)`, todo control interactivo lleva `:active { transform: scale(...) }` rápido (`140ms`) y las barras fijas respetan `safe-area-inset-*`.

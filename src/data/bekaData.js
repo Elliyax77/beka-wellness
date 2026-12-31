@@ -91,7 +91,7 @@ export const RITUAL_FILTERS = [
   { id: 'all', label: 'Todos' },
   { id: 'sculpt', label: 'Moldeado & Drenaje' },
   { id: 'calm', label: 'Masajes' },
-  { id: 'tech', label: 'Láser & Aparatología' },
+  { id: 'tech', label: 'Aparatología' },
 ];
 
 export const SPA_RITUALS = [
