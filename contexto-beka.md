@@ -13,6 +13,9 @@ Su propuesta combina movimiento consciente, tecnología estética y club social 
 - **Spa & Tecnología Estética:** Beka Sculpt, Beka Tech, Beka Full, Drenaje Linfático, Masaje de Descanso Profundo y Láser & Nutrición.
 - **Social Club & Boutique:** Barra de matcha ceremonial y batidos proteicos, café de especialidad, celebraciones privadas (*BÊKA Birthdays*), boutique de activewear y skincare coreano.
 
+- **Repositorio oficial en GitHub:** [https://github.com/Elliyax77/beka-wellness](https://github.com/Elliyax77/beka-wellness)
+- **Rama principal:** `main`
+- **Configuración de despliegue:** `vercel.json` (build Vite a `dist`, caché inmutable para `/images` y `/assets`, rewrites SPA)
 - **Plataforma de reservas:** [https://bekawellness.simplybook.me/](https://bekawellness.simplybook.me/)
 - **WhatsApp Concierge:** `+58 412-7886263` (`584127886263`)
 - **Instagram:** [@bekawellness](https://www.instagram.com/bekawellness/)
