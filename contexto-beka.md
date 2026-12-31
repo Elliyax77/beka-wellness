@@ -14,8 +14,9 @@ Su propuesta combina movimiento consciente, tecnología estética y club social 
 - **Social Club & Boutique:** Barra de matcha ceremonial y batidos proteicos, café de especialidad, celebraciones privadas (*BÊKA Birthdays*), boutique de activewear y skincare coreano.
 
 - **Repositorio oficial en GitHub:** [https://github.com/Elliyax77/beka-wellness](https://github.com/Elliyax77/beka-wellness)
+- **Web en producción (Vercel):** [https://beka-wellness.vercel.app](https://beka-wellness.vercel.app)
 - **Rama principal:** `main`
-- **Configuración de despliegue:** `vercel.json` (build Vite a `dist`, caché inmutable para `/images` y `/assets`, rewrites SPA)
+- **Configuración de despliegue:** `vercel.json` (build Vite a `dist`, caché inmutable para `/images` y `/assets`, rewrites SPA; conectado automáticamente a GitHub)
 - **Plataforma de reservas:** [https://bekawellness.simplybook.me/](https://bekawellness.simplybook.me/)
 - **WhatsApp Concierge:** `+58 412-7886263` (`584127886263`)
 - **Instagram:** [@bekawellness](https://www.instagram.com/bekawellness/)
