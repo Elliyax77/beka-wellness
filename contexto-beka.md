@@ -95,9 +95,9 @@ beka-wellness/
 1. **Header Cinematográfico (`beka-header`):**
    - Respeta `safe-area-inset-top`, transparente sobre el Hero y translúcido con blur (`is-solid`) tras hacer scroll (`> 48px`).
    - En escritorio: enlaces simétricos alrededor del wordmark `3ĒKA`. En móvil: drawer animado rápido (`220ms`) e Instagram.
-2. **Viewport 1 — Hero Full-Viewport + Barra Vinotinto (`#inicio`):**
-   - `100svh` estable sin saltos de barra de URL móvil, parallax suave por GPU sobre `beka-hero-cinema.webp` y titular `APAGA / EL RUIDO. / VUELVE A TI.`
-   - Barra inferior edge-to-edge en vinotinto (`beka-hero-dock`) con CTA **RESERVAR EXPERIENCIA**.
+2. **Viewport 1 — Hero Full-Viewport + Cápsulas Esculpidas (`#inicio`):**
+   - `100svh` a sangre completa sin franjas sólidas inferiores que corten la fotografía, parallax suave por GPU sobre `beka-hero-cinema.webp` y titular `APAGA / EL RUIDO. / VUELVE A TI.`
+   - Acciones principales en cápsulas redondeadas: botón protagonista vinotinto con orbe circular de acción (**Reservar primera visita ↗**) + cápsula secundaria en cristal translúcido (**Ver horarios**).
 3. **Viewport 2 — Escenario Interactivo de Experiencias (`#experiencias`):**
    - **En Escritorio (`beka-stage-desktop`):** Índice arquitectónico a la izquierda + **un único escenario fotográfico monumental** a la derecha con precarga en `requestIdleCallback` y crossfade líquido (`blur(4px -> 0px)` + `scale`) sin obligar a hacer scroll por 4 bloques gigantes.
    - **En Móvil (`beka-exp-mobile`):** Píldoras sincronizadas + galería horizontal nativa `scroll-snap-type: x mandatory` (`86vw` con asomo de la siguiente tarjeta), reduciendo más del 65% la fatiga de scroll vertical.
@@ -119,8 +119,9 @@ beka-wellness/
    - Columna derecha: franja con horarios reales de apertura (`Lun a Vie 7:00 AM – 7:30 PM | Sáb 8:30 AM – 1:00 PM`), acordeón hairline de logística real (clases sueltas/planes, medias antideslizantes, estacionamiento frente al local en Calle Manzana 7, SimplyBook vs. WhatsApp) y CTA único para consultar precios y planes.
 9. **Viewport 7 — Mapa Oscuro de Valencia (`#ubicacion` — `ValenciaMap.jsx`):**
    - Mapa vectorial oscuro georreferenciado del norte de Valencia con `EL VIÑEDO`, pin pulsante y enlace a Google Maps.
-10. **Bandeja Flotante "Visita combinada" (`beka-concierge-bar`):**
-    - Para mantener la lectura en teléfonos completamente limpia y sin barras tapando el contenido, la bandeja inferior **solo aparece cuando la usuaria agrega al menos una clase o tratamiento** mediante el botón explícito `+ Combinar` (`visitItems.length > 0`), respetando `env(safe-area-inset-bottom)` y ejecutando un micro-pulso físico (`180ms`) al actualizar el contador.
+10. **Isla Flotante Inferior en Liquid Glass (`beka-glass-island`):**
+    - Isla flotante translúcida estilo iOS 26 Liquid Glass (`backdrop-filter: blur(22px) saturate(190%) contrast(106%)`, reflejo especular de menisco en `inset box-shadow` + `::before` radial) que aparece al bajar del Hero y se oculta suavemente frente al Footer, respetando `env(safe-area-inset-bottom)` y `prefers-reduced-transparency`.
+    - Muestra atajos directos (*Clases*, *Spa*, *Hoy*, *Planes* + botón cápsula *Reservar ↗*) resaltando automáticamente la sección actual al hacer scroll, y se transforma en la bandeja **Visita combinada (N)** cuando la usuaria agrega clases o sesiones con `+ Combinar`.
 
 ---
 

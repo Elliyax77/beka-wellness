@@ -38,6 +38,8 @@ export default function App() {
   const shouldReduceMotion = useReducedMotion();
 
   const [navSolid, setNavSolid] = useState(false);
+  const [showFloatingBar, setShowFloatingBar] = useState(false);
+  const [activeSection, setActiveSection] = useState('experiencias');
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [activeExpId, setActiveExpId] = useState(EXPERIENCES[0].id);
@@ -52,6 +54,7 @@ export default function App() {
   const [activeHouseSlide, setActiveHouseSlide] = useState(0);
 
   const heroRef = useRef(null);
+  const footerRef = useRef(null);
   const expRailRef = useRef(null);
   const houseRailRef = useRef(null);
 
@@ -81,9 +84,32 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Scroll tracking for top bar solidity
+  // Scroll tracking for top bar solidity, active section, and Liquid Glass floating island
   useEffect(() => {
-    const onScroll = () => setNavSolid(window.scrollY > 36);
+    const sectionIds = ['experiencias', 'rituales', 'horarios', 'primera-visita'];
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setNavSolid(y > 36);
+
+      const heroBottom = heroRef.current
+        ? heroRef.current.offsetTop + heroRef.current.offsetHeight * 0.72
+        : 420;
+      const footerRect = footerRef.current?.getBoundingClientRect();
+      const nearFooter = footerRect ? footerRect.top < window.innerHeight - 36 : false;
+
+      setShowFloatingBar(y > heroBottom && !nearFooter);
+
+      const probeY = y + window.innerHeight * 0.42;
+      let currentSec = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probeY) {
+          currentSec = id;
+        }
+      }
+      setActiveSection(currentSec);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -287,7 +313,7 @@ export default function App() {
       </header>
 
       <main>
-        {/* VIEWPORT 1: Full-Viewport Cinematic Hero + Single Clear Docked CTA */}
+        {/* VIEWPORT 1: Full-Viewport Edge-to-Edge Cinematic Hero + Sculpted Pill CTAs */}
         <section id="inicio" ref={heroRef} className="beka-hero">
           <div className="beka-hero-stage">
             <motion.img
@@ -324,18 +350,32 @@ export default function App() {
               >
                 Club de entrenamiento, spa y bienestar exclusivo para mujeres · El Viñedo, Valencia
               </motion.p>
-            </div>
-          </div>
 
-          <div className="beka-hero-dock">
-            <a
-              href={waFirstVisitPlansUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="beka-dock-btn"
-            >
-              <span>RESERVAR PRIMERA VISITA</span>
-            </a>
+              <motion.div
+                className="beka-hero-actions"
+                initial={
+                  shouldReduceMotion ? { opacity: 1 } : { opacity: 0, transform: 'translateY(12px)' }
+                }
+                animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                transition={{ duration: 0.7, delay: 0.24, ease: [0.23, 1, 0.32, 1] }}
+              >
+                <a
+                  href={waFirstVisitPlansUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="beka-hero-primary"
+                >
+                  <span>Reservar primera visita</span>
+                  <span className="beka-hero-primary-orb" aria-hidden="true">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </a>
+
+                <a href="#horarios" className="beka-hero-glass-btn">
+                  <span>Ver horarios</span>
+                </a>
+              </motion.div>
+            </div>
           </div>
         </section>
 
@@ -907,7 +947,7 @@ export default function App() {
       </main>
 
       {/* Architectural Closing Footer */}
-      <footer className="beka-footer">
+      <footer ref={footerRef} className="beka-footer">
         <div className="wrap beka-footer-top">
           <BekaWordmark className="is-large" showSub />
 
@@ -950,55 +990,101 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating Visit Tray: ONLY appears when user combines items (never blocks reading!) */}
+      {/* Floating Liquid Glass Island (Shortcuts + Combined Visit Morph) */}
       <AnimatePresence>
-        {visitItems.length > 0 && (
+        {(showFloatingBar || visitItems.length > 0) && (
           <motion.aside
-            className="beka-concierge-bar"
-            aria-label="Resumen de visita combinada"
+            className={`beka-glass-island ${visitItems.length > 0 ? 'has-visit' : ''}`}
+            aria-label="Atajos y reserva rápida"
             initial={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(24px)' }
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.94, transform: 'translateY(22px)' }
             }
-            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            animate={{ opacity: 1, scale: 1, transform: 'translateY(0px)' }}
             exit={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(20px)' }
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96, transform: 'translateY(18px)' }
             }
-            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.36 }}
           >
-            <div className="beka-concierge-visit">
-              <div className="beka-concierge-summary">
-                <motion.span
-                  key={visitPulse}
-                  className="beka-concierge-count tabular"
-                  initial={shouldReduceMotion ? false : { scale: 1.08 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                >
-                  Visita combinada ({visitItems.length})
-                </motion.span>
-                <span className="beka-concierge-items">{visitItems.join(' + ')}</span>
-              </div>
+            {visitItems.length > 0 ? (
+              <div className="beka-concierge-visit">
+                <div className="beka-concierge-summary">
+                  <motion.span
+                    key={visitPulse}
+                    className="beka-concierge-count tabular"
+                    initial={shouldReduceMotion ? false : { scale: 1.08 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                  >
+                    Visita combinada ({visitItems.length})
+                  </motion.span>
+                  <span className="beka-concierge-items">{visitItems.join(' + ')}</span>
+                </div>
 
-              <div className="beka-concierge-btns">
-                <button
-                  type="button"
-                  className="beka-concierge-clear"
-                  onClick={() => setVisitItems([])}
-                  aria-label="Vaciar visita combinada"
-                >
-                  <X size={15} />
-                </button>
+                <div className="beka-concierge-btns">
+                  <button
+                    type="button"
+                    className="beka-concierge-clear"
+                    onClick={() => setVisitItems([])}
+                    aria-label="Vaciar visita combinada"
+                  >
+                    <X size={15} />
+                  </button>
+                  <a
+                    href={waCustomVisitUrl(visitItems)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="beka-island-cta"
+                  >
+                    <span>Agendar</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <nav className="beka-island-nav" aria-label="Navegación flotante">
                 <a
-                  href={waCustomVisitUrl(visitItems)}
+                  href="#experiencias"
+                  className={`beka-island-link ${
+                    activeSection === 'experiencias' ? 'is-current' : ''
+                  }`}
+                >
+                  Clases
+                </a>
+                <a
+                  href="#rituales"
+                  className={`beka-island-link ${activeSection === 'rituales' ? 'is-current' : ''}`}
+                >
+                  Spa
+                </a>
+                <a
+                  href="#horarios"
+                  className={`beka-island-link ${activeSection === 'horarios' ? 'is-current' : ''}`}
+                >
+                  Hoy
+                </a>
+                <a
+                  href="#primera-visita"
+                  className={`beka-island-link ${
+                    activeSection === 'primera-visita' ? 'is-current' : ''
+                  }`}
+                >
+                  Planes
+                </a>
+                <a
+                  href={waFirstVisitPlansUrl()}
                   target="_blank"
                   rel="noreferrer"
-                  className="beka-concierge-cta"
+                  className="beka-island-cta"
                 >
-                  <span>Agendar</span>
-                  <ArrowUpRight size={14} />
+                  <span>Reservar</span>
+                  <ArrowUpRight size={13} />
                 </a>
-              </div>
-            </div>
+              </nav>
+            )}
           </motion.aside>
         )}
       </AnimatePresence>
