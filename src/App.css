@@ -914,6 +914,12 @@ section[id] {
   color: var(--text-rose-tint);
 }
 
+.beka-map-card-sub {
+  font-size: 0.76rem;
+  color: var(--text-warm-muted);
+  line-height: 1.35;
+}
+
 .beka-map-card-link {
   display: inline-flex;
   align-items: center;
@@ -1529,4 +1535,90 @@ section[id] {
 
 .beka-sheet-cta-box {
   padding-top: 4px;
+}
+
+/* Plan Cards inside 'Planes' Sheet Tab */
+.beka-plans-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.beka-plan-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(244, 237, 228, 0.05);
+  border: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.beka-plan-card.is-featured {
+  background: rgba(104, 20, 31, 0.22);
+  border-color: rgba(223, 199, 176, 0.36);
+}
+
+.beka-plan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.beka-plan-head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-silk);
+}
+
+.beka-plan-cadence {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: var(--text-warm-muted);
+}
+
+.beka-plan-price {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-rose-tint);
+}
+
+.beka-plan-summary {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: rgba(244, 237, 228, 0.86);
+}
+
+.beka-plan-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.beka-plan-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-rose-tint);
+}
+
+.beka-plan-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-rose-tint);
+  flex-shrink: 0;
+}
+
+.beka-plan-card .beka-sheet-action {
+  align-self: flex-start;
+  margin-top: 2px;
 }

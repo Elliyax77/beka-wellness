@@ -25,6 +25,7 @@ import ValenciaMap from './components/ValenciaMap';
 import {
   BRAND,
   EXPERIENCES,
+  PLANS,
   RITUAL_FILTERS,
   SPA_RITUALS,
   MEMBER_VOICES,
@@ -229,14 +230,14 @@ export default function App() {
                   <ArrowUpRight size={16} />
                 </button>
                 <button type="button" onClick={() => openUtility('mapa')}>
-                  <span>Ubicación · El Viñedo</span>
+                  <span>Ubicación · La Viña</span>
                   <MapPin size={16} />
                 </button>
                 <a href="#entrenamiento" onClick={() => setMenuOpen(false)}>
-                  <span>Salas de Entrenamiento</span>
+                  <span>Pilates & Power Bike</span>
                 </a>
                 <a href="#club" onClick={() => setMenuOpen(false)}>
-                  <span>Matcha Bar & Club</span>
+                  <span>Coffee Shop & Boutique</span>
                 </a>
 
                 <a
@@ -293,7 +294,7 @@ export default function App() {
                 animate={{ opacity: 1, transform: 'translateY(0px)' }}
                 transition={{ duration: 0.7, delay: 0.14, ease: [0.23, 1, 0.32, 1] }}
               >
-                Entrenamiento, spa y bienestar exclusivo para mujeres · El Viñedo, Valencia
+                only for her · Urb. La Viña, Valencia · {BRAND.followers} en {BRAND.instagram}
               </motion.p>
 
               <motion.div
@@ -338,8 +339,8 @@ export default function App() {
                 Salas pensadas para entrenar fuerte y salir con la mente ligera.
               </h2>
               <p className="beka-editorial-lead">
-                Grupos reducidos solo para mujeres en El Viñedo, con atención cercana de nuestras
-                coaches en cada sesión.
+                Exclusivo para mujeres en Urb. La Viña: Pilates Reformer, Hot Pilates, Power Bike y
+                Funcionales con atención cercana en cada turno.
               </p>
 
               <div className="beka-inline-tabs" role="tablist" aria-label="Elegir disciplina">
@@ -448,10 +449,10 @@ export default function App() {
           <div className="wrap beka-billboard-inner">
             <div className="beka-billboard-body">
               <div className="beka-billboard-copy">
-                <h2 className="beka-billboard-title">Cabinas privadas y aparatología estética.</h2>
+                <h2 className="beka-billboard-title">Skincare, Nails, Masajes y Láser.</h2>
                 <p className="beka-billboard-desc">
-                  Masajes descontracturantes, drenaje linfático manual y moldeado corporal — puedes
-                  agendar sesiones sueltas con o sin membresía de clases.
+                  Self-care y body goals en el mismo lugar — incluido en nuestro plan integral The
+                  Luxe (175€) o disponible por cita individual.
                 </p>
 
                 <div className="beka-billboard-actions">
@@ -496,18 +497,18 @@ export default function App() {
 
             <div className="beka-editorial-copy">
               <h2 className="beka-editorial-title">
-                Quédate sin prisa en la barra de Matcha.
+                Coffee Shop & Boutique athleisure.
               </h2>
               <p className="beka-editorial-lead">
-                Después de entrenar te espera nuestra barra de matcha ceremonial, café de
-                especialidad y batidos proteicos, junto a la boutique deportiva y skincare coreano
-                en El Viñedo.
+                Después de clase quédate con opciones 100% libres de gluten junto a La Cocinita de
+                Mausi (Caesar Wrap, Chicken Crispy en casabe y Serrano Toast) y nuestra línea
+                athleisure.
               </p>
 
               <div className="beka-visit-facts tabular">
                 <div className="beka-fact-line">
-                  <strong>Dirección</strong>
-                  <span>Calle Manzana 7, El Viñedo · Con estacionamiento</span>
+                  <strong>Ubicación</strong>
+                  <span>{BRAND.location} · {BRAND.locationRef}</span>
                 </div>
                 <div className="beka-fact-line">
                   <strong>Horario</strong>
@@ -534,7 +535,7 @@ export default function App() {
                   className="beka-pill-wine"
                   onClick={() => openUtility('planes')}
                 >
-                  <span>Primera visita & planes</span>
+                  <span>Planes & The Luxe (175€)</span>
                 </button>
 
                 <button
@@ -543,7 +544,7 @@ export default function App() {
                   onClick={() => openUtility('mapa')}
                 >
                   <MapPin size={15} />
-                  <span>Ver mapa de El Viñedo</span>
+                  <span>Ver mapa de La Viña</span>
                 </button>
               </div>
             </div>
@@ -579,7 +580,9 @@ export default function App() {
         </div>
 
         <div className="wrap beka-footer-bottom">
-          <span>{BRAND.location} · Exclusivo para mujeres</span>
+          <span>
+            {BRAND.location} · RIF {BRAND.rif} · {BRAND.tagline}
+          </span>
           <span>
             Concepto digital por{' '}
             <a href="https://unleash-ia.vercel.app/" target="_blank" rel="noreferrer">
@@ -824,12 +827,44 @@ export default function App() {
                   </div>
                 )}
 
-                {/* TAB 3: PRIMERA VISITA, PLANES & RESEÑAS */}
+                {/* TAB 3: PLANES, PRIMERA VISITA & RESEÑAS */}
                 {activeSheet === 'planes' && (
                   <div className="beka-sheet-pane">
                     <div className="beka-pane-intro">
-                      <h3>Tu primera visita a BÊKA</h3>
+                      <h3>Planes & primera visita</h3>
                       <p>{BRAND.hoursSummary}</p>
+                    </div>
+
+                    <div className="beka-plans-grid">
+                      {PLANS.map((plan) => (
+                        <div key={plan.id} className={`beka-plan-card ${plan.badge ? 'is-featured' : ''}`}>
+                          <div className="beka-plan-head">
+                            <div>
+                              <strong>{plan.name}</strong>
+                              <span className="beka-plan-cadence">{plan.cadence}</span>
+                            </div>
+                            <span className="beka-plan-price tabular">{plan.price}</span>
+                          </div>
+                          <p className="beka-plan-summary">{plan.summary}</p>
+                          <ul className="beka-plan-list">
+                            {plan.includes.map((item) => (
+                              <li key={item}>
+                                <span className="beka-plan-dot" aria-hidden="true" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <a
+                            href={waBookingUrl(`información del plan ${plan.name}`)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="beka-sheet-action"
+                          >
+                            <span>Consultar {plan.name}</span>
+                            <ArrowUpRight size={14} />
+                          </a>
+                        </div>
+                      ))}
                     </div>
 
                     <div className="beka-faq-list">
@@ -867,24 +902,24 @@ export default function App() {
 
                     <div className="beka-sheet-cta-box">
                       <a
-                        href={waFirstVisitPlansUrl()}
+                        href={BRAND.whatsappUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="beka-pill-wine is-full"
                       >
-                        <span>Consultar precios y planes por WhatsApp</span>
+                        <span>Escribir directo por WhatsApp</span>
                         <ArrowUpRight size={15} />
                       </a>
                     </div>
                   </div>
                 )}
 
-                {/* TAB 4: MAPA INTERACTIVO DE EL VIÑEDO */}
+                {/* TAB 4: MAPA INTERACTIVO DE LA VIÑA */}
                 {activeSheet === 'mapa' && (
                   <div className="beka-sheet-pane">
                     <div className="beka-pane-intro">
-                      <h3>Ubicación en El Viñedo</h3>
-                      <p>{BRAND.location} · Con puesto de estacionamiento frente a la casa.</p>
+                      <h3>Ubicación en Urb. La Viña</h3>
+                      <p>{BRAND.locationRef}.</p>
                     </div>
 
                     <ValenciaMap inSheet />

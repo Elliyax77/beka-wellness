@@ -1,9 +1,14 @@
 export const BRAND = {
   name: 'BÊKA',
-  location: 'Calle Manzana 7, Local 555 · El Viñedo, Valencia',
-  hoursSummary: 'Lun a Vie · 7:00 AM – 7:30 PM | Sáb · 8:30 AM – 1:00 PM',
+  tagline: 'only for her',
+  rif: 'J506708736',
+  location: 'Urb. La Viña, Valencia',
+  locationRef: 'Al lado de Búnker, frente a FICAMM (antigua Enoteca)',
+  hoursSummary: 'Lun a Vie · 8:00 AM – 8:00 PM | Sáb · 9:00 AM – 11:30 AM',
   instagram: '@bekawellness',
+  followers: '12,1 mil',
   instagramUrl: 'https://www.instagram.com/bekawellness/',
+  whatsappUrl: 'https://wa.me/message/225UJ3RAVJOZK1',
   whatsappNumber: '584127886263',
   phoneDisplay: '0412-7886263',
   rating: '4.7',
@@ -19,71 +24,104 @@ export const waBookingUrl = (subject) =>
 
 export const waFirstVisitPlansUrl = () =>
   `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
-    'Hola BÊKA Wellness, es mi primera visita y quisiera conocer los precios de clases de prueba, planes mensuales y sesiones de cabina.'
+    'Hola BÊKA Wellness, quiero información sobre los planes (The Luxe, Pilates Girl, Power Bike y Funcionales) y horarios disponibles.'
   )}`;
-
-export const waCustomVisitUrl = (items) => {
-  if (!items || items.length === 0) {
-    return waFirstVisitPlansUrl();
-  }
-  const summary = items.join(' + ');
-  return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
-    `Hola BÊKA Wellness, me gustaría agendar esta visita combinada: ${summary}. ¿Qué horarios tienen disponibles?`
-  )}`;
-};
 
 export const EXPERIENCES = [
   {
     id: 'pilates',
-    title: 'Hot Pilates & Yoga Flow',
-    shortLabel: 'Hot Pilates',
-    meta: 'Sala climatizada · Grupos reducidos',
-    atmosphere: 'Sala cálida · 50 min',
-    room: 'Heat Studio',
-    ctaLabel: 'Reservar clase',
-    desc: 'Clases guiadas de 50 minutos en calor controlado para trabajar abdomen, glúteos, postura y movilidad sin impacto en las articulaciones.',
-    practicalNote: 'Ideal para todos los niveles · Requiere medias antideslizantes.',
+    title: 'Pilates Reformer & Hot Pilates',
+    shortLabel: 'Pilates',
+    meta: 'Turnos A.M. y P.M. · Lun a Sáb',
+    atmosphere: 'Reformer & Hot · 60 min',
+    room: 'Pilates Studio',
+    ctaLabel: 'Reservar Pilates',
+    desc: 'Clases de Pilates Reformer y Hot Pilates en grupos guiados de lunes a sábado con nuestras coaches Vanessa Torres (A.M.) y Yasmira Rojas (P.M.).',
+    practicalNote: 'Reformer y Hot Pilates disponibles mañana y tarde · También los sábados.',
     image: '/images/beka-woman-pilates.webp',
     objectPosition: 'center 32%',
   },
   {
     id: 'bike',
-    title: 'Power Bike',
+    title: 'Power Beka & Funcionales',
     shortLabel: 'Power Bike',
-    meta: 'Dark Room · Ciclismo indoor al ritmo musical',
-    atmosphere: 'Luces bajas · 45 min',
-    room: 'Dark Room',
-    ctaLabel: 'Reservar bici',
-    desc: 'Cuarenta y cinco minutos de cardio intenso sobre la bici con luces bajas y sonido envolvente para quemar energía y despejar la cabeza.',
-    practicalNote: 'Ajustamos tu bicicleta antes de empezar si es tu primera clase.',
+    meta: 'Power Bike & Functional Training · Lun a Sáb',
+    atmosphere: 'Power Bike · 60 min',
+    room: 'Power Room',
+    ctaLabel: 'Reservar Power Bike',
+    desc: 'Sesiones de ciclismo indoor de alta energía (Power Beka) y entrenamiento funcional para mujeres, junto a nuestras instructoras.',
+    practicalNote: 'Turnos A.M. (8–11 AM), P.M. (5–7 PM) y sábados a las 10:00 AM.',
     image: '/images/beka-bike.webp',
     objectPosition: 'center center',
   },
   {
     id: 'club',
-    title: 'Matcha Bar & Boutique',
-    shortLabel: 'Matcha & Club',
-    meta: 'Barra post-entreno · Activewear & Skincare',
-    atmosphere: 'Terraza & Lounge · Acceso directo',
-    room: 'Lounge Bar',
-    ctaLabel: 'Consultar evento',
-    desc: 'Barra de matcha ceremonial, café de especialidad y batidos de proteína para quedarte conversando después de clase, junto a nuestra boutique.',
-    practicalNote: 'También disponible para celebraciones privadas y BÊKA Birthdays.',
+    title: 'Coffee Shop & Boutique Athleisure',
+    shortLabel: 'Coffee Shop',
+    meta: 'Opciones gluten-free · Línea athleisure',
+    atmosphere: 'Coffee Shop · Post-entreno',
+    room: 'Coffee Shop',
+    ctaLabel: 'Consultar menú',
+    desc: 'Quédate después de clase con cafés, matcha y desayunos 100% libres de gluten junto a La Cocinita de Mausi, además de nuestra boutique athleisure.',
+    practicalNote: 'Caesar Wrap · Chicken Crispy en casabe · Serrano Toast.',
     image: '/images/beka-matcha.webp',
     objectPosition: 'center center',
   },
   {
     id: 'calm',
-    title: 'Cabinas de Spa & Estética',
-    shortLabel: 'Spa & Cabina',
-    meta: 'Atención individual · Previa cita',
-    atmosphere: 'Cabina privada · 45–90 min',
-    room: 'Cabina Privada',
+    title: 'Skincare, Nails, Masajes & Láser',
+    shortLabel: 'Spa & Estética',
+    meta: 'Self-care & Body Goals · Incluido en The Luxe',
+    atmosphere: 'Cabinas privadas · Cita previa',
+    room: 'Spa & Estética',
     ctaLabel: 'Agendar cabina',
-    desc: 'Cabinas individuales y silenciosas para masajes descontracturantes, drenaje linfático manual y aparatología corporal o facial.',
-    practicalNote: 'Puedes agendar sesiones sueltas sin necesidad de membresía de clases.',
+    desc: 'Todo tu cuidado en el mismo lugar: masajes, drenaje linfático, skincare, uñas y tratamientos láser en un espacio exclusivo para mujeres.',
+    practicalNote: 'Incluido en el plan integral The Luxe (175€) o por cita individual.',
     image: '/images/beka-woman-calm.webp',
     objectPosition: 'center 30%',
+  },
+];
+
+export const COFFEE_HIGHLIGHTS = [
+  {
+    name: 'Caesar Wrap',
+    detail: 'Pan pita 100% libre de gluten (La Cocinita de Mausi), ensalada césar con yogur y crotones gluten free.',
+  },
+  {
+    name: 'Chicken Crispy',
+    detail: 'Panini gluten free (Mausi), pollo crispy empanizado en casabe, mozzarella de búfala, rúcula y tomate.',
+  },
+  {
+    name: 'Serrano Toast',
+    detail: 'Mozzarella de búfala, tomate seco, rúcula, pesto y jamón serrano en pan de masa madre (clásico o gluten free).',
+  },
+];
+
+export const PLANS = [
+  {
+    id: 'the-luxe',
+    name: 'The Luxe',
+    price: '175€',
+    cadence: 'Mensual · Plan integral',
+    summary: 'Entrenamiento completo y cuidado personal todo en un mismo plan.',
+    includes: [
+      'Gym + Pilates + Power Bike',
+      'Skincare + Nails',
+      'Masajes + Láser',
+    ],
+    badge: 'Más completo',
+  },
+  {
+    id: 'pilates-girl',
+    name: 'Pilates Girl',
+    price: 'Consultar',
+    cadence: 'Mensual · Pilates Reformer & Hot Pilates',
+    summary: 'Acceso a nuestras clases de Pilates Reformer y Hot Pilates en turnos A.M., P.M. y sábado.',
+    includes: [
+      'Reformer & Hot Pilates guiados',
+      'Planes trimestrales y semestrales disponibles',
+    ],
+    badge: null,
   },
 ];
 
@@ -91,7 +129,7 @@ export const RITUAL_FILTERS = [
   { id: 'all', label: 'Todos' },
   { id: 'sculpt', label: 'Moldeado & Drenaje' },
   { id: 'calm', label: 'Masajes' },
-  { id: 'tech', label: 'Aparatología' },
+  { id: 'tech', label: 'Skincare & Láser' },
 ];
 
 export const SPA_RITUALS = [
@@ -100,81 +138,42 @@ export const SPA_RITUALS = [
     name: 'Beka Sculpt',
     category: 'sculpt',
     duration: '60 min',
-    detail: 'Masaje de moldeado corporal combinado con drenaje para definir contornos y bajar retención.',
+    detail: 'Moldeado corporal combinado con drenaje para definir contornos y bajar retención.',
   },
   {
     id: 'beka-tech',
     name: 'Beka Tech',
     category: 'tech',
     duration: '50 min',
-    detail: 'Sesión con aparatología estética enfocada en firmeza, celulitis y textura de la piel.',
+    detail: 'Aparatología estética enfocada en firmeza y textura de la piel.',
   },
   {
     id: 'beka-full',
     name: 'Beka Full',
     category: 'sculpt',
     duration: '90 min',
-    detail: 'Nuestro protocolo más completo: une maniobras manuales, drenaje y aparatología en una sola cita.',
+    detail: 'Protocolo completo que une maniobras manuales, drenaje y aparatología en una cita.',
   },
   {
     id: 'drenaje-linfatico',
     name: 'Drenaje Linfático Manual',
     category: 'sculpt',
     duration: '60 min',
-    detail: 'Técnica manual suave para desinflamar piernas y abdomen, ideal después de entrenar o viajar.',
+    detail: 'Técnica manual suave para desinflamar piernas y abdomen.',
   },
   {
     id: 'masaje-descanso',
-    name: 'Masaje Descontracturante & Relax',
+    name: 'Masajes & Descanso',
     category: 'calm',
     duration: '60 min',
-    detail: 'Descarga muscular en espalda, cuello y hombros con aceites tibios en cabina silenciosa.',
+    detail: 'Descarga muscular en espalda, cuello y hombros en cabina privada.',
   },
   {
-    id: 'laser-nutricion',
-    name: 'Láser & Consulta Nutricional',
+    id: 'laser-skincare',
+    name: 'Láser, Skincare & Nails',
     category: 'tech',
-    duration: '45 min',
-    detail: 'Evaluación personalizada, protocolos láser despigmentantes y plan de alimentación práctico.',
-  },
-];
-
-export const MOOD_JOURNEYS = [
-  {
-    id: 'reset',
-    feeling: 'Bajar revoluciones',
-    duration: '1h 50m',
-    recommendation: 'Yoga Flow + Masaje Descontracturante',
-    summary:
-      'Una clase fluida para estirar espalda y caderas, seguida de una hora de masaje en cabina privada para soltar contracturas.',
-    steps: ['Yoga Flow (50 min · Calm Studio)', 'Masaje Descontracturante (60 min · Cabina)'],
-  },
-  {
-    id: 'sculpt',
-    feeling: 'Tonificar y desinflamar',
-    duration: '1h 50m',
-    recommendation: 'Hot Pilates + Drenaje Linfático',
-    summary:
-      'La combinación favorita de nuestras alumnas: trabajo muscular profundo en sala climatizada y drenaje manual al terminar.',
-    steps: ['Hot Pilates (50 min · Heat Studio)', 'Drenaje Linfático Manual (60 min · Cabina)'],
-  },
-  {
-    id: 'energy',
-    feeling: 'Cardio y post-entreno',
-    duration: '1h 15m',
-    recommendation: 'Power Bike + Matcha o Batido Proteico',
-    summary:
-      'Cuarenta y cinco minutos pedaleando al ritmo de la música en el Dark Room y cierre tranquilo en la barra con tu bebida favorita.',
-    steps: ['Power Bike (45 min · Dark Room)', 'Barra de Matcha & Proteína (Lounge Bar)'],
-  },
-  {
-    id: 'glow',
-    feeling: 'Solo cabina y cuidado',
-    duration: '1h 30m',
-    recommendation: 'Beka Full · Manual + Aparatología',
-    summary:
-      'Para los días en que no quieres entrenar: noventa minutos continuos en cabina trabajando moldeado, drenaje y firmeza de la piel.',
-    steps: ['Beka Full (90 min · Cabina Privada)', 'Infusión o Matcha al salir de cabina'],
+    duration: '45–60 min',
+    detail: 'Servicios de cuidado facial, uñas y láser (también incluidos en el plan The Luxe).',
   },
 ];
 
@@ -182,50 +181,50 @@ export const MEMBER_VOICES = [
   {
     id: 'valentina',
     quote:
-      'Fui primero por una clase suelta de Hot Pilates sin conocer a nadie y las coaches estuvieron pendientes de corregir mi postura todo el tiempo.',
+      'Las coaches Vanessa y Yasmira siempre están pendientes de la postura en Reformer y Hot Pilates. El ambiente solo para chicas se siente súper cómodo.',
     author: 'Valentina R.',
-    context: 'Alumna de Hot Pilates',
+    context: 'Pilates Girl',
   },
   {
     id: 'mariagabriela',
     quote:
-      'Me da mucha tranquilidad que sea exclusivo para mujeres. Estaciono frente a la puerta en El Viñedo, entreno a las 7 AM y salgo lista con mi café.',
+      'En Urb. La Viña queda facilísimo llegar (al lado de Búnker). Salgo de Power Bike y me quedo por un café y un Caesar Wrap libre de gluten.',
     author: 'María Gabriela S.',
-    context: 'Alumna de Power Bike',
+    context: 'Power Beka',
   },
   {
     id: 'andrea',
     quote:
-      'Agendé un drenaje linfático sin ser miembro fija del gimnasio y la atención en cabina fue impecable. Ahora combino Pilates y spa cada semana.',
+      'Con The Luxe tengo todo en un mismo sitio: entreno, me hago uñas, skincare, masajes y láser sin perder tiempo cruzando la ciudad.',
     author: 'Andrea M.',
-    context: 'Clienta de Cabina & Sculpt',
+    context: 'Plan The Luxe',
   },
 ];
 
 export const FIRST_VISIT_FAQS = [
   {
     id: 'planes',
-    question: '¿Puedo ir a una clase de prueba o pagar sesiones sueltas?',
+    question: '¿Qué planes tienen y qué incluye The Luxe?',
     answer:
-      'Sí. No necesitas inscripción anual para empezar. Puedes reservar una clase individual para probar, elegir paquetes mensuales según cuántas veces entrenes por semana, o agendar tratamientos de cabina por sesión.',
+      'Nuestro plan más completo es The Luxe (175€/mes): incluye Gym + Pilates + Power Bike, Skincare + Nails, y Masajes + Láser. También contamos con el plan Pilates Girl y modalidades trimestrales y semestrales (con opción en divisas y en cuotas en temporadas de promo).',
   },
   {
-    id: 'que-llevar',
-    question: '¿Qué debo llevar en mi primera visita?',
+    id: 'ubicacion',
+    question: '¿Dónde queda exactamente BÊKA en Valencia?',
     answer:
-      'Solo ropa deportiva cómoda. Para Hot Pilates es obligatorio usar medias antideslizantes por higiene y agarre (si no tienes, puedes comprarlas en nuestra boutique al llegar). En la barra tenemos agua, café, matcha y batidos.',
+      'Estamos en Urb. La Viña, Valencia — al lado de Búnker, frente a FICAMM (antigua Enoteca). Puedes abrir la ruta exacta desde la pestaña Mapa o directo en Google Maps.',
   },
   {
-    id: 'estacionamiento',
-    question: '¿Tienen estacionamiento y dónde cambiarse?',
+    id: 'horarios-clases',
+    question: '¿Qué disciplinas hay y en qué horarios?',
     answer:
-      'Sí. Contamos con puesto de estacionamiento frente a la casa en la Calle Manzana 7 de El Viñedo, entrada con control de acceso privado y baños cómodos para cambiarte antes o después de tu clase.',
+      'Tenemos Pilates Reformer, Hot Pilates, Power Bike (Power Beka) y Funcionales. Pilates corre de lunes a viernes (8:00 AM–12:00 M y 4:00 PM–8:00 PM) y sábados (9:00 AM y 10:30 AM). Power Bike corre 8:00–11:00 AM, 5:00–7:00 PM y sábados 10:00 AM.',
   },
   {
     id: 'como-reservar',
-    question: '¿Reservo por SimplyBook o por WhatsApp?',
+    question: '¿Cómo consulto precios individuales o aparto mi cupo?',
     answer:
-      'Si ya tienes tu paquete activo y quieres apartar tu cupo rápido, usa SimplyBook. Si es tu primera vez, quieres consultar precios actuales o deseas combinar clase + spa, escríbenos directo por WhatsApp y te guiamos.',
+      'Escríbenos directo por WhatsApp para conocer las tarifas actuales de cada plan, clases individuales, Nails, Skincare o Coffee Shop, y confirmar tu cupo.',
   },
 ];
 
@@ -237,66 +236,32 @@ export const getTodayScheduleDay = () => {
   return map[jsDay] || 'Lun';
 };
 
+// Verified exact weekday & Saturday timetable from @bekawellness 'información' highlight
+const WEEKDAY_CLASSES = [
+  { time: '08:00 AM', name: 'Pilates Reformer', room: 'Coach Vanessa Torres' },
+  { time: '08:00 AM', name: 'Power Bike', room: 'Power Beka' },
+  { time: '09:00 AM', name: 'Pilates Reformer', room: 'Coach Vanessa Torres' },
+  { time: '09:00 AM', name: 'Power Bike', room: 'Power Beka' },
+  { time: '10:00 AM', name: 'Hot Pilates', room: 'Coach Vanessa Torres' },
+  { time: '10:00 AM', name: 'Power Bike', room: 'Power Beka' },
+  { time: '11:00 AM', name: 'Hot Pilates', room: 'Coach Vanessa Torres' },
+  { time: '04:00 PM', name: 'Pilates Reformer', room: 'Coach Yasmira Rojas' },
+  { time: '05:00 PM', name: 'Pilates Reformer', room: 'Coach Yasmira Rojas' },
+  { time: '05:00 PM', name: 'Power Bike', room: 'Power Beka' },
+  { time: '06:00 PM', name: 'Hot Pilates', room: 'Coach Yasmira Rojas' },
+  { time: '06:00 PM', name: 'Power Bike', room: 'Power Beka' },
+  { time: '07:00 PM', name: 'Hot Pilates', room: 'Coach Yasmira Rojas' },
+];
+
 export const SCHEDULE = {
-  Lun: [
-    { time: '07:00 AM', name: 'Power Bike', room: 'Dark Room' },
-    { time: '08:30 AM', name: 'Hot Pilates', room: 'Heat Studio' },
-    { time: '10:00 AM', name: 'Funcional', room: 'Main Studio' },
-    { time: '05:30 PM', name: 'Hot Pilates', room: 'Heat Studio' },
-    { time: '06:45 PM', name: 'Power Bike', room: 'Dark Room' },
-  ],
-  Mar: [
-    { time: '07:30 AM', name: 'Yoga Flow', room: 'Calm Studio' },
-    { time: '09:00 AM', name: 'Funcional', room: 'Main Studio' },
-    { time: '05:00 PM', name: 'Power Bike', room: 'Dark Room' },
-    { time: '06:30 PM', name: 'Hot Pilates', room: 'Heat Studio' },
-  ],
-  Mié: [
-    { time: '07:00 AM', name: 'Hot Pilates', room: 'Heat Studio' },
-    { time: '08:30 AM', name: 'Power Bike', room: 'Dark Room' },
-    { time: '10:00 AM', name: 'Yoga Flow', room: 'Calm Studio' },
-    { time: '05:30 PM', name: 'Funcional', room: 'Main Studio' },
-    { time: '06:45 PM', name: 'Hot Pilates', room: 'Heat Studio' },
-  ],
-  Jue: [
-    { time: '07:30 AM', name: 'Power Bike', room: 'Dark Room' },
-    { time: '09:00 AM', name: 'Hot Pilates', room: 'Heat Studio' },
-    { time: '05:30 PM', name: 'Yoga Flow', room: 'Calm Studio' },
-    { time: '06:45 PM', name: 'Funcional', room: 'Main Studio' },
-  ],
-  Vie: [
-    { time: '07:00 AM', name: 'Hot Pilates', room: 'Heat Studio' },
-    { time: '08:30 AM', name: 'Power Bike', room: 'Dark Room' },
-    { time: '10:00 AM', name: 'Funcional', room: 'Main Studio' },
-    { time: '05:00 PM', name: 'Power Bike Sunset', room: 'Dark Room' },
-  ],
+  Lun: WEEKDAY_CLASSES,
+  Mar: WEEKDAY_CLASSES,
+  Mié: WEEKDAY_CLASSES,
+  Jue: WEEKDAY_CLASSES,
+  Vie: WEEKDAY_CLASSES,
   Sáb: [
-    { time: '09:00 AM', name: 'Hot Pilates', room: 'Heat Studio' },
-    { time: '10:30 AM', name: 'Power Bike', room: 'Dark Room' },
-    { time: '11:45 AM', name: 'Matcha & Social Club', room: 'Lounge Bar' },
+    { time: '09:00 AM', name: 'Pilates Reformer', room: 'Pilates Girl' },
+    { time: '10:00 AM', name: 'Power Bike', room: 'Power Beka' },
+    { time: '10:30 AM', name: 'Hot Pilates', room: 'Pilates Girl' },
   ],
 };
-
-export const HOUSE_GALLERY = [
-  {
-    id: 'interior',
-    src: '/images/beka-interior-real.webp',
-    alt: 'Interior real de entrenamiento de BÊKA Wellness Oasis en Valencia',
-    caption: 'Sala principal de entrenamiento · Equipamiento Lycan e iluminación lineal',
-    aspect: 'landscape',
-  },
-  {
-    id: 'facade',
-    src: '/images/beka-facade.webp',
-    alt: 'Fachada arquitectónica de BÊKA Wellness Oasis y su equipo en Valencia',
-    caption: 'Fachada BÊKA House · Calle Manzana 7, El Viñedo (con estacionamiento)',
-    aspect: 'portrait',
-  },
-  {
-    id: 'community',
-    src: '/images/beka-community.webp',
-    alt: 'Comunidad real de alumnas celebrando dentro de BÊKA Wellness',
-    caption: 'Comunidad Only for Her · Clases grupales & BÊKA Birthdays',
-    aspect: 'portrait',
-  },
-];

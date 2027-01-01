@@ -92,7 +92,8 @@ export default function ValenciaMap({ inSheet = false }) {
       </div>
 
       <div className="beka-map-card">
-        <strong className="beka-map-card-title">BÊKA · CALLE MANZANA 7, EL VIÑEDO</strong>
+        <strong className="beka-map-card-title">BÊKA · URB. LA VIÑA, VALENCIA</strong>
+        <span className="beka-map-card-sub">Al lado de Búnker, frente a FICAMM (antigua Enoteca)</span>
         <span className="beka-map-card-link">
           Abrir en Google Maps <ArrowUpRight size={15} />
         </span>
@@ -108,7 +109,7 @@ export default function ValenciaMap({ inSheet = false }) {
     <section id="ubicacion" className="beka-map-sec" aria-labelledby="beka-map-heading">
       <div className="wrap beka-map-wrap">
         <h2 id="beka-map-heading" className="beka-map-city">
-          EL VIÑEDO
+          LA VIÑA
         </h2>
         {mapCanvas}
       </div>

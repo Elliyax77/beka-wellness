@@ -6,7 +6,7 @@
 ---
 
 ## ¿Qué es este proyecto?
-Sitio web oficial / concepto digital interactivo de **BÊKA Wellness Oasis** (`3ĒKA`), un club de entrenamiento, spa y bienestar **exclusivo para mujeres ("only for her")** ubicado en **Calle Manzana 7, Local 555 · El Viñedo, Valencia, Estado Carabobo, Venezuela**.
+Sitio web oficial / concepto digital interactivo de **BÊKA Wellness Oasis** (`3ĒKA`), un club de entrenamiento, spa y bienestar **exclusivo para mujeres ("only for her")** ubicado en **Urb. La Viña, Valencia — al lado de Búnker, frente a FICAMM (antigua Enoteca)** (`RIF J506708736`).
 
 La página está diseñada bajo una filosofía estricta de **ritmo editorial intercalado en exactamente 4 secciones** y cero saturación visual:
 - **Ritmo 1-2-3-4 (`Completa → Normal → Completa → Normal`):**
@@ -21,9 +21,10 @@ La página está diseñada bajo una filosofía estricta de **ritmo editorial int
 - **Rama principal:** `main`
 - **Configuración de despliegue:** `vercel.json` (build Vite a `dist`, caché inmutable para `/images` y `/assets`, rewrites SPA; conectado automáticamente a GitHub)
 - **Plataforma de reservas:** [https://bekawellness.simplybook.me/](https://bekawellness.simplybook.me/)
-- **WhatsApp Concierge:** `+58 412-7886263` (`584127886263`)
-- **Instagram:** [@bekawellness](https://www.instagram.com/bekawellness/)
-- **Ubicación Google Maps:** Beka Wellness Oasis (`10.2147802, -68.0164292` — El Viñedo / La Viña, Valencia)
+- **WhatsApp Concierge:** `https://wa.me/message/225UJ3RAVJOZK1` (`+58 412-7886263`)
+- **Instagram:** [@bekawellness](https://www.instagram.com/bekawellness/) (`12,1 mil` seguidoras)
+- **Ubicación Google Maps:** Beka Wellness Oasis (`Urb. La Viña, Valencia — al lado de Búnker, frente a FICAMM | antigua Enoteca`)
+- **RIF oficial:** `J506708736`
 - **Crédito de diseño y desarrollo:** Unleash AI (`https://unleash-ia.vercel.app/`)
 
 ---
@@ -68,10 +69,10 @@ beka-wellness/
 ## Secciones y Elementos de la Web
 ### Las 4 secciones intercaladas (`Completa → Normal → Completa → Normal`)
 1. **Sección 1 — Completa (`#inicio` — Hero):** Imagen a pantalla completa (`100svh`), titular `APAGA / EL RUIDO. / VUELVE A TI.`, cápsula vinotinto **Reservar primera visita** con orbe circular y cápsula de cristal **Ver horarios**.
-2. **Sección 2 — Normal (`#entrenamiento` — Salas en Obsidiana):** Texto a la izquierda con selector limpio (*Hot Pilates* · *Power Bike*) + **imagen pequeña** (`max-width: 410px` en desktop / `230px` alto en móvil) a la derecha.
-3. **Sección 3 — Completa (`#spa` — Cabinas & Estética):** Imagen de fondo a pantalla completa (`86svh`) con texto breve adentro y botón para abrir la carta de tratamientos bajo demanda.
-4. **Sección 4 — Normal (`#club` — Matcha Bar & Visita en Travertino):** **Imagen pequeña** a la izquierda (`beka-matcha.webp`) + texto a la derecha con dirección en Calle Manzana 7, horario, sello `4.7 en Google Maps` y disparadores a *Planes* y *Mapa*.
-5. **Footer Arquitectónico (`beka-footer`).**
+2. **Sección 2 — Normal (`#entrenamiento` — Salas en Obsidiana):** Texto a la izquierda con selector limpio (*Pilates* · *Power Bike*, con las coaches **Vanessa Torres** A.M. y **Yasmira Rojas** P.M.) + **imagen pequeña** (`max-width: 410px` en desktop / `230px` alto en móvil) a la derecha.
+3. **Sección 3 — Completa (`#spa` — Skincare, Nails, Masajes & Láser):** Imagen de fondo a pantalla completa (`86svh`) con texto breve adentro destacando su inclusión en el plan **The Luxe (175€)** o por cita individual.
+4. **Sección 4 — Normal (`#club` — Coffee Shop & Boutique athleisure en Travertino):** **Imagen pequeña** a la izquierda (`beka-matcha.webp`) + texto a la derecha con los platos gluten-free de **La Cocinita de Mausi** (*Caesar Wrap*, *Chicken Crispy*, *Serrano Toast*), ubicación en **Urb. La Viña**, horario real (`Lun a Vie 8:00 AM–8:00 PM | Sáb 9:00 AM–11:30 AM`), sello `4.7 en Google Maps` y disparadores a *Planes* y *Mapa*.
+5. **Footer Arquitectónico (`beka-footer`):** Incluye ubicación **Urb. La Viña, Valencia** y **RIF `J506708736`**.
 
 ### Utilidades ocultas bajo demanda
 6. **Isla Flotante Inferior en Liquid Glass (`beka-glass-island`):** Siempre accesible en la parte inferior con cristal translúcido real (*Horarios* · *Spa* · *Planes* · *Mapa* · **Reservar ↗**).
