@@ -147,6 +147,20 @@ export default function App() {
 
   const dayClasses = SCHEDULE[activeDay] || [];
 
+  const groupedDayClasses = useMemo(() => {
+    const groups = [
+      { id: 'Power Beka', title: 'Power Beka', subtitle: 'Power Bike', items: [] },
+      { id: 'Pilates Reformer', title: 'Pilates Reformer', subtitle: 'Pilates Girl', items: [] },
+      { id: 'Hot Pilates', title: 'Hot Pilates', subtitle: 'Pilates Girl', items: [] },
+    ];
+    dayClasses.forEach((cls) => {
+      const targetKey = cls.name === 'Power Bike' ? 'Power Beka' : cls.name;
+      const group = groups.find((g) => g.id === targetKey);
+      if (group) group.items.push(cls);
+    });
+    return groups.filter((g) => g.items.length > 0);
+  }, [dayClasses]);
+
   return (
     <div className="beka-page">
       {/* Minimal Cinematic Top Bar */}
@@ -726,29 +740,45 @@ export default function App() {
                       })}
                     </div>
 
-                    <div className="beka-sheet-list">
-                      {dayClasses.map((cls) => (
-                        <div
-                          key={`${activeDay}-${cls.time}-${cls.name}`}
-                          className="beka-sheet-row"
-                        >
-                          <div className="beka-sheet-row-info">
-                            <span className="beka-sheet-time tabular">
-                              {cls.time} · {cls.room}
+                    <div className="beka-sched-groups">
+                      {groupedDayClasses.map((group) => (
+                        <section key={group.id} className="beka-sched-group">
+                          <div className="beka-sched-group-head">
+                            <h4>{group.title}</h4>
+                            <span className="beka-sched-group-meta tabular">
+                              {group.subtitle} · {group.items.length}{' '}
+                              {group.items.length === 1 ? 'turno' : 'turnos'}
                             </span>
-                            <strong>{cls.name}</strong>
                           </div>
 
-                          <a
-                            href={waBookingUrl(`${cls.name} el ${activeDay} a las ${cls.time}`)}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="beka-sheet-action"
-                          >
-                            <span>Reservar</span>
-                            <ArrowUpRight size={14} />
-                          </a>
-                        </div>
+                          <div className="beka-sheet-list">
+                            {group.items.map((cls) => (
+                              <div
+                                key={`${group.id}-${activeDay}-${cls.time}`}
+                                className="beka-sheet-row"
+                              >
+                                <div className="beka-sheet-row-info">
+                                  <strong className="beka-sched-slot-time tabular">
+                                    {cls.time}
+                                  </strong>
+                                  <span className="beka-sched-slot-coach">
+                                    {cls.room === group.subtitle ? cls.name : cls.room}
+                                  </span>
+                                </div>
+
+                                <a
+                                  href={waBookingUrl(`${cls.name} el ${activeDay} a las ${cls.time}`)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="beka-sheet-action"
+                                >
+                                  <span>Reservar</span>
+                                  <ArrowUpRight size={14} />
+                                </a>
+                              </div>
+                            ))}
+                          </div>
+                        </section>
                       ))}
                     </div>
 
